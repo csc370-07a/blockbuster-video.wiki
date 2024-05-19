@@ -1,13 +1,13 @@
-Welcome to the Team 07A blockbuster-video wiki!
+**Welcome to the Team 07A blockbuster-video wiki!**
 
 Our team consists of members:
 
-Brendon Waters - V00963713
+* Brendon Waters - V00963713
 
-Gerry Peng -
+* Gerry Peng -
 
-Tristan Cornwall -
+* Tristan Cornwall -
 
-Zak Khan - 
+* Zakariya Khan - 
 
 
