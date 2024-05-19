@@ -18,7 +18,7 @@
 
 * https://www.databasestar.com/sample-data-sql/ for sample data 
 
-### Modules 
+## Modules 
 
 * RDMS Data Repo 
 
@@ -35,7 +35,6 @@
 * ACID Transactions 
 
     * Plan to have things fail safely 
-___
 
 ## Requirements/features: 
 
