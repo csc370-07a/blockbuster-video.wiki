@@ -1,26 +1,26 @@
 # Submission Requirements: 
 
-    Show that you can define application and business requirements. 
+* Show that you can define application and business requirements. 
 
-    Show a clear list of initial requirements and compare that to the (empty) list you had before the course began 
+* Show a clear list of initial requirements and compare that to the (empty) list you had before the course began 
 
-    Show how you have identified an interesting project that has the ability to cover many modules of the course 
+* Show how you have identified an interesting project that has the ability to cover many modules of the course 
 
-    Show that you have in mind a number of ways to increase complexity to meet more challenging learning objectives and you have in mind some way of obtaining or generating useful data. 
+* Show that you have in mind a number of ways to increase complexity to meet more challenging learning objectives and you have in mind some way of obtaining or generating useful data. 
 
 ## Primary Idea: Store Inventory Tracking 
 
-    Blockbuster  
+* Blockbuster  
 
-    Sales and rentals 
+* Sales and rentals 
 
-    Multiple locations  
+* Multiple locations
 
-    https://www.databasestar.com/sample-data-sql/ for sample data 
+* https://www.databasestar.com/sample-data-sql/ for sample data 
 
 ### Modules 
 
-RDMS Data Repo 
+* RDMS Data Repo 
 
 * Basic Conceptual Design 
 
@@ -43,38 +43,38 @@ Basic Security (by separation of privileges)
 
 **Everyone:** 
 
-    * Browse by movie category (genre)
+* Browse by movie category (genre)
 
-    * Browse by rating
+* Browse by rating
 
-    * Browse by director
+* Browse by director
 
-    * Browse by lead actor
+* Browse by lead actor
 
-    * Provide an average rating for a title
+* Provide an average rating for a title
 
-    * Provide an average rating for a title
+* Provide an average rating for a title
 
-    * Track and view purchase/rental history
+* Track and view purchase/rental history
 
-**Customers: **
+**Customers:**
 
-   * Place a reservation on a product 
+* Place a reservation on a product 
 
-   * ACID Transactions 
+* ACID Transactions 
 
-   * Rate a movie 
+* Rate a movie 
 
-   * RDBMS Data Repo: Store Data from Tables 
+* RDBMS Data Repo: Store Data from Tables 
 
-   * Delete their own ratings 
+* Delete their own ratings 
 
-   * Buy a product
+* Buy a product
 
-   * Changing account information (email, e.g.)
+* Changing account information (email, e.g.)
 
 
-**Clerk/Base Employee: **
+**Clerk/Base Employee:**
 
    * Process a late fee 
 
@@ -90,12 +90,12 @@ Basic Security (by separation of privileges)
 
 **Admin/Managers:** 
 
-    * Admin: Waive a late fee 
+* Admin: Waive a late fee 
 
-    * Admin: Provide a discount 
+* Admin: Provide a discount 
 
-    * Multi-location inventory management 
+* Multi-location inventory management 
 
-    * Delete any ratings 
+* Delete any ratings 
 
-    * Delete and blacklist customers by email 
+* Delete and blacklist customers by email 
