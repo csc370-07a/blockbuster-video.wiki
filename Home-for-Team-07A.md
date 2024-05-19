@@ -6,7 +6,7 @@ Our team consists of members:
 
 * Gerry Peng -
 
-* Tristan Cornwall - V00993072
+* Tristan Cornwell - V00993072
 
 * Zakariya Khan - 
 
