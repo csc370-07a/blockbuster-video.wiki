@@ -4,7 +4,7 @@ Our team consists of members:
 
 * Brendon Waters - V00963713
 
-* Gerry Peng -
+* Gerry Peng - V00944715
 
 * Tristan Cornwell - V00993072
 
