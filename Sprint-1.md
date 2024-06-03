@@ -175,7 +175,8 @@ Requirements for Submission:
 
 | Module                    | Lecture/Competency                   | Plan/Actions                                                  |
 |---------------------------|--------------------------------------|---------------------------------------------------------------|
-| The Relational Data Model | Determining Keys                     | * Incorporate keys and foreign keys in SQL• Use ALTER TABLE statements |
+| The Relational Data Model | Determining Keys                     | * Incorporate keys and foreign keys in SQL
+|                           |                                      | * Use ALTER TABLE statements |
 |                           | BCNF Normalization                   | * Check that our ERD conforms to BCNF, perform normalization if applicable |
 |                           | Referential Integrity                | * Come up with a list of constraints |
 |                           |                                      | * Express a couple using relational algebra |
