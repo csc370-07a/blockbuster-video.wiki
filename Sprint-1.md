@@ -143,30 +143,20 @@ SELECT Genre, COUNT(*) as NumberOfMovies
 FROM Movie 
 GROUP BY Genre 
 HAVING COUNT(*) > 1;
-
+```
 ___
 
 # Goals for Sprint 2 #
 
-| **Module**                                         | **Competency**                                      | **Plan/Actions**
-|----------------------------------------------------|------------------------------------------------------|
-|  The Relational Data Model                         | Determining Keys         |
-|                                                    | BCNF Normalization                           |
-|                                                    | Referential Integrity    |
-|                                                    |                                                      |
-|                                                    |                                                 |
-|                                                    |                                                      |
-|                                                    |                                                                |
-|                                                    |                                                          |
-|                                                    |                                                      |
-|                                                    |                                                                            |
-|----------------------------------------------------|------------------------------------------------------|
-| Complex SQL Queries                                | Grouping and Aggregation                                 |
-|                                                    | SQL DML                                           |
-|                                                    | Extra SQL Lesson                                        |
-|                                                    |                                                             |
-|                                                    |                                                                  |
-|                                                    |                                                                             |
-|                                                    |                                                                         |
-|                                                    |                                                        |
-|                                                    |                                               |\
+I apologize for the misunderstanding. Here is the corrected table:
+
+| Module                    | Lecture/Competency                   | Plan/Actions                                                  |
+|---------------------------|--------------------------------------|---------------------------------------------------------------|
+| The Relational Data Model | Determining Keys                     | • Incorporate keys and foreign keys in SQL<br>• Use ALTER TABLE statements |
+| BCNF Normalization        |                                      | • Check that our ERD conforms to BCNF, perform normalization if applicable |
+| Referential Integrity     |                                      | • Come up with a list of constraints<br>• Express a couple using relational algebra<br>• Express a couple SQL queries in relational algebra |
+| Complex SQL Queries       | Grouping and Aggregation             | • Incorporate GROUP BY queries<br>• Incorporate aggregation functions like COUNT and MAX |
+| SQL DML                   |                                      | • Use ALTER TABLE statements (e.g., for adding keys)           |
+| Extra SQL Lesson          |                                      | • Incorporate JOINs and sub-queries                           |
+
+Now, all the entries are properly aligned under the correct columns.
