@@ -143,33 +143,3 @@ SELECT Genre, COUNT(*) as NumberOfMovies
 FROM Movie 
 GROUP BY Genre 
 HAVING COUNT(*) > 1;
-
-CREATE TABLE Director (
-    DirectorId VARCHAR(36) PRIMARY KEY,
-    Director VARCHAR(100),
-    Genre VARCHAR(100)
-);
-
-CREATE TABLE Movie (
-    Id VARCHAR(36) PRIMARY KEY,
-    Title VARCHAR(200),
-    DirectorId VARCHAR(36),
-    LeadActor VARCHAR(100),
-    FOREIGN KEY (DirectorId) REFERENCES Director(DirectorId)
-);
-
-ALTER TABLE Rental ADD CONSTRAINT fk_user
-FOREIGN KEY (UserId) REFERENCES User(Id);
-
-ALTER TABLE Rental ADD CONSTRAINT fk_movie
-FOREIGN KEY (MovieId) REFERENCES Movie(Id);
-
-ALTER TABLE Rating ADD CONSTRAINT fk_user_rating
-FOREIGN KEY (UserId) REFERENCES User(Id);
-
-ALTER TABLE Rating ADD CONSTRAINT fk_movie_rating
-FOREIGN KEY (MovieId) REFERENCES Movie(Id);
-
-ALTER TABLE Transaction ADD CONSTRAINT fk_clerk
-FOREIGN KEY (ClerkId) REFERENCES Clerk(Id);
-
