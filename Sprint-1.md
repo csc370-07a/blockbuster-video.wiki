@@ -156,7 +156,5 @@ ___
 |                           |                                      |    • Express a couple using relational algebra
 |                           |                                      |    • Express a couple SQL queries in relational algebra |
 | Complex SQL Queries       | Grouping and Aggregation             | • Incorporate GROUP BY queries• Incorporate aggregation functions like COUNT and MAX |
-| SQL DML                   |                                      | • Use ALTER TABLE statements (e.g., for adding keys)           |
-| Extra SQL Lesson          |                                      | • Incorporate JOINs and sub-queries                           |
-
-Now, all the entries are properly aligned under the correct columns.
+|                           | SQL DML                   |                                      | • Use ALTER TABLE statements (e.g., for adding keys)           |
+|                           | Extra SQL Lesson          |                                      | • Incorporate JOINs and sub-queries                           |
