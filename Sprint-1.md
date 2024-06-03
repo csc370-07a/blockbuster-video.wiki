@@ -145,7 +145,7 @@ GROUP BY Genre
 HAVING COUNT(*) > 1;
 ```
 ___
-# Kick of Retrospective #
+# Kick off Retrospective #
 
 Requirements for Submission: 
 
