@@ -34,4 +34,132 @@ ___
 
 Finally, we produced a video that highlights some queries that demonstrate the competencies that we have developed thus far which can be found here.
 
-Additionally, the queries used in the video can be found here.
+Additionally, the queries used in the video can be found below:
+
+```sql
+CREATE DATABASE MovieRental;
+USE MovieRental;
+
+CREATE TABLE User (
+    Id VARCHAR(36) PRIMARY KEY,
+    Username VARCHAR(100),
+    Password VARCHAR(100),
+    Email VARCHAR(100),
+    Rating INT
+);
+
+CREATE TABLE Movie (
+    Id VARCHAR(36) PRIMARY KEY,
+    Title VARCHAR(200),
+    Genre VARCHAR(100),
+    Director VARCHAR(100),
+    LeadActor VARCHAR(100)
+);
+
+CREATE TABLE Rental (
+    Id VARCHAR(36) PRIMARY KEY,
+    UserId VARCHAR(36),
+    MovieId VARCHAR(36),
+    RentalDate DATE,
+    DueDate DATE,
+    LateFees DECIMAL(5,2),
+    FOREIGN KEY (UserId) REFERENCES User(Id),
+    FOREIGN KEY (MovieId) REFERENCES Movie(Id)
+);
+
+CREATE TABLE Rating (
+    Id VARCHAR(36) PRIMARY KEY,
+    UserId VARCHAR(36),
+    MovieId VARCHAR(36),
+    RatingValue INT,
+    FOREIGN KEY (UserId) REFERENCES User(Id),
+    FOREIGN KEY (MovieId) REFERENCES Movie(Id)
+);
+
+CREATE TABLE Clerk (
+    Id VARCHAR(36) PRIMARY KEY,
+    Username VARCHAR(100),
+    Password VARCHAR(100)
+);
+
+CREATE TABLE Transaction (
+    Id VARCHAR(36) PRIMARY KEY,
+    ClerkId VARCHAR(36),
+    TransactionDate DATE,
+    Description TEXT,
+    FOREIGN KEY (ClerkId) REFERENCES Clerk(Id)
+);
+
+INSERT INTO User (Id, Username, Password, Email, Rating) VALUES 
+('1', 'Alice', 'password123', 'alice@example.com', 5),
+('2', 'Bob', 'password456', 'bob@example.com', 4);
+
+INSERT INTO Movie (Id, Title, Genre, Director, LeadActor) VALUES 
+('1', 'Inception', 'Sci-Fi', 'Christopher Nolan', 'Leonardo DiCaprio'),
+('2', 'The Matrix', 'Sci-Fi', 'Wachowski Sisters', 'Keanu Reeves');
+
+INSERT INTO Rental (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES 
+('1', '1', '1', '2023-01-01', '2023-01-07', 0.00),
+('2', '2', '2', '2023-01-03', '2023-01-10', 2.50);
+
+INSERT INTO Rating (Id, UserId, MovieId, RatingValue) VALUES 
+('1', '1', '1', 5),
+('2', '2', '2', 4);
+
+INSERT INTO Clerk (Id, Username, Password) VALUES 
+('1', 'Clerk1', 'clerkpass123'),
+('2', 'Clerk2', 'clerkpass456');
+
+INSERT INTO Transaction (Id, ClerkId, TransactionDate, Description) VALUES 
+('1', '1', '2023-01-02', 'Rental transaction for Inception'),
+('2', '2', '2023-01-04', 'Rental transaction for The Matrix');
+
+SELECT * FROM User;
+SELECT * FROM Movie WHERE Genre = 'Sci-Fi';
+
+UPDATE Rental SET LateFees = 5.00 WHERE Id = '2';
+DELETE FROM User WHERE Username = 'Bob';
+
+SELECT User.Username, Movie.Title 
+FROM User
+JOIN Rental ON User.Id = Rental.UserId
+JOIN Movie ON Rental.MovieId = Movie.Id;
+
+SELECT Title, Genre 
+FROM Movie 
+WHERE Id IN (SELECT MovieId FROM Rental WHERE LateFees > 0);
+
+SELECT Genre, COUNT(*) as NumberOfMovies 
+FROM Movie 
+GROUP BY Genre 
+HAVING COUNT(*) > 1;
+
+CREATE TABLE Director (
+    DirectorId VARCHAR(36) PRIMARY KEY,
+    Director VARCHAR(100),
+    Genre VARCHAR(100)
+);
+
+CREATE TABLE Movie (
+    Id VARCHAR(36) PRIMARY KEY,
+    Title VARCHAR(200),
+    DirectorId VARCHAR(36),
+    LeadActor VARCHAR(100),
+    FOREIGN KEY (DirectorId) REFERENCES Director(DirectorId)
+);
+
+ALTER TABLE Rental ADD CONSTRAINT fk_user
+FOREIGN KEY (UserId) REFERENCES User(Id);
+
+ALTER TABLE Rental ADD CONSTRAINT fk_movie
+FOREIGN KEY (MovieId) REFERENCES Movie(Id);
+
+ALTER TABLE Rating ADD CONSTRAINT fk_user_rating
+FOREIGN KEY (UserId) REFERENCES User(Id);
+
+ALTER TABLE Rating ADD CONSTRAINT fk_movie_rating
+FOREIGN KEY (MovieId) REFERENCES Movie(Id);
+
+ALTER TABLE Transaction ADD CONSTRAINT fk_clerk
+FOREIGN KEY (ClerkId) REFERENCES Clerk(Id);
+
