@@ -1,3 +1,5 @@
+# Sprint 1 #
+
 For this sprint we start with a prioritization technique called the MoSCoW method where we decided which business requirements were the most important for this sprint.
 
 | **Must Have**                                      | **Should Have**                                      |
@@ -24,8 +26,10 @@ For this sprint we start with a prioritization technique called the MoSCoW metho
 |                                                    | - Rewards/loyalty program                            |\
 
 
-As a result of this prioritization technique we knew that a Movies, User, Inventory, Rating, Transaction, and Clerk Table were necessary.
+As a result of this prioritization technique we knew that a Movies, User, Inventory, Rating, Transaction, and Clerk tables/entities were necessary.
 ___
+
+# ERD #
 
 From there we explored collaborative ERD tooling and settled on Lucid.app where we produced this ERD:
 
@@ -33,9 +37,13 @@ From there we explored collaborative ERD tooling and settled on Lucid.app where 
 
 ___
 
+# Video #
 
 Finally, we produced a video that highlights some queries that demonstrate the competencies that we have developed thus far which can be found here.
 
+___
+
+# SQL Queries #
 Additionally, the queries used in the video can be found below:
 
 ```sql
