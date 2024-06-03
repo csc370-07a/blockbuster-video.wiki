@@ -22,3 +22,16 @@ For this sprint we start with a prioritization technique called the MoSCoW metho
 |                                                    | - Modify Ratings                                     |
 |                                                    | - Blacklist customers                                |
 |                                                    | - Rewards/loyalty program                            |\
+
+___
+
+From there we explored collaborative ERD tooling and settled on Lucid.app where we produced this ERD:
+
+![Database ER diagram - Sprint 1](https://github.com/csc370-07a/blockbuster-video/assets/35816999/dcb27ee9-79eb-46db-b5f9-1205eba2ccf3)
+
+___
+
+
+Finally, we produced a video that highlights some queries that demonstrate the competencies that we have developed thus far which can be found here.
+
+Additionally, the queries used in the video can be found here.
