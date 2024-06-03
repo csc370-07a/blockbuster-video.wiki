@@ -143,3 +143,30 @@ SELECT Genre, COUNT(*) as NumberOfMovies
 FROM Movie 
 GROUP BY Genre 
 HAVING COUNT(*) > 1;
+
+___
+
+# Goals for Sprint 2 #
+
+| **Module**                                         | **Competency**                                      | **Plan/Actions**
+|----------------------------------------------------|------------------------------------------------------|
+|  The Relational Data Model                         | Determining Keys         |
+|                                                    | BCNF Normalization                           |
+|                                                    | Referential Integrity    |
+|                                                    |                                                      |
+|                                                    |                                                 |
+|                                                    |                                                      |
+|                                                    |                                                                |
+|                                                    |                                                          |
+|                                                    |                                                      |
+|                                                    |                                                                            |
+|----------------------------------------------------|------------------------------------------------------|
+| Complex SQL Queries                                | Grouping and Aggregation                                 |
+|                                                    | SQL DML                                           |
+|                                                    | Extra SQL Lesson                                        |
+|                                                    |                                                             |
+|                                                    |                                                                  |
+|                                                    |                                                                             |
+|                                                    |                                                                         |
+|                                                    |                                                        |
+|                                                    |                                               |\
