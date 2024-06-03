@@ -145,6 +145,31 @@ GROUP BY Genre
 HAVING COUNT(*) > 1;
 ```
 ___
+# Kick of Retrospective #
+
+Requirements for Submission: 
+
+1. Progress towards completing goals set at previous sprint
+
+    a. Describe and construct a valid ERD with basic elements
+
+        i. Create ERD (in lucid)
+
+        ii. Describe the ERD (e.g., movie vs inventory)
+
+    b. Store data in MySQL tables
+
+        i. Generate sample data for tables
+
+        ii. Create scripts to load data
+
+    c. Retrieve data from MySQL tables: filter, sort, join ...
+
+        i. Create scripts to demonstrate functionality
+
+    d. Describe multiplicity of binary/multiway relationships
+
+        i. ??
 
 # Goals for Sprint 2 #
 
