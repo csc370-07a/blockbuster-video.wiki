@@ -23,6 +23,8 @@ For this sprint we start with a prioritization technique called the MoSCoW metho
 |                                                    | - Blacklist customers                                |
 |                                                    | - Rewards/loyalty program                            |\
 
+
+As a result of this prioritization technique we knew that a Movies, User, Inventory, Rating, Transaction, and Clerk Table were necessary.
 ___
 
 From there we explored collaborative ERD tooling and settled on Lucid.app where we produced this ERD:
