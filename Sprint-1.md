@@ -148,13 +148,11 @@ ___
 
 # Goals for Sprint 2 #
 
-I apologize for the misunderstanding. Here is the corrected table:
-
 | Module                    | Lecture/Competency                   | Plan/Actions                                                  |
 |---------------------------|--------------------------------------|---------------------------------------------------------------|
-| The Relational Data Model | Determining Keys                     | • Incorporate keys and foreign keys in SQL<br>• Use ALTER TABLE statements |
+| The Relational Data Model | Determining Keys                     | • Incorporate keys and foreign keys in SQL• Use ALTER TABLE statements |
 | BCNF Normalization        |                                      | • Check that our ERD conforms to BCNF, perform normalization if applicable |
-| Referential Integrity     |                                      | • Come up with a list of constraints<br>• Express a couple using relational algebra<br>• Express a couple SQL queries in relational algebra |
+| Referential Integrity     |                                      | • Come up with a list of constraints<br>• Express a couple using relational algebra • Express a couple SQL queries in relational algebra |
 | Complex SQL Queries       | Grouping and Aggregation             | • Incorporate GROUP BY queries<br>• Incorporate aggregation functions like COUNT and MAX |
 | SQL DML                   |                                      | • Use ALTER TABLE statements (e.g., for adding keys)           |
 | Extra SQL Lesson          |                                      | • Incorporate JOINs and sub-queries                           |
