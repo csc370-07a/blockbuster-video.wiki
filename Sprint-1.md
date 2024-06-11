@@ -44,6 +44,7 @@ Additionally, the queries used in the video can be found below:
 ```sql
 CREATE DATABASE MovieRental;
 USE MovieRental;
+
 ```
 ```sql
 CREATE TABLE User (
@@ -90,6 +91,7 @@ CREATE TABLE Transaction (
     TransactionDate DATE,
     Description TEXT
 );
+
 ```
 ```sql
 INSERT INTO User (Id, Username, Password, Email, Rating) VALUES 
@@ -115,20 +117,24 @@ INSERT INTO Clerk (Id, Username, Password) VALUES
 INSERT INTO Transaction (Id, ClerkId, TransactionDate, Description) VALUES 
 ('1', '1', '2023-01-02', 'Rental transaction for Inception'),
 ('2', '2', '2023-01-04', 'Rental transaction for The Matrix');
+
 ```
 ```sql
 SELECT * FROM User;
 SELECT * FROM Movie WHERE Genre = 'Sci-Fi';
+
 ```
 ```sql
 UPDATE Rental SET LateFees = 5.00 WHERE Id = '2';
 DELETE FROM User WHERE Username = 'Bob';
+
 ```
 ```sql
 SELECT User.Username, Movie.Title 
 FROM User
 JOIN Rental ON User.Id = Rental.UserId
 JOIN Movie ON Rental.MovieId = Movie.Id;
+
 ```
 
 ___
