@@ -40,12 +40,12 @@ ___
 Additionally, the queries used in the video can be found below:
 
 ```sql
-CREATE DATABASE MovieRentals;
-USE MovieRentals;
+CREATE DATABASE MovieRental;
+USE MovieRental;
 
 ```
 ```sql
-CREATE TABLE Users (
+CREATE TABLE User (
     Id VARCHAR(36),
     Username VARCHAR(100),
     Password VARCHAR(100),
@@ -53,7 +53,7 @@ CREATE TABLE Users (
     Rating INT
 );
 
-CREATE TABLE Movies (
+CREATE TABLE Movie (
     Id VARCHAR(36),
     Title VARCHAR(200),
     Genre VARCHAR(100),
@@ -61,7 +61,7 @@ CREATE TABLE Movies (
     LeadActor VARCHAR(100)
 );
 
-CREATE TABLE Rentals (
+CREATE TABLE Rental (
     Id VARCHAR(36),
     UserId VARCHAR(36),
     MovieId VARCHAR(36),
@@ -70,20 +70,20 @@ CREATE TABLE Rentals (
     LateFees DECIMAL(5,2)
 );
 
-CREATE TABLE Ratings (
+CREATE TABLE Rating (
     Id VARCHAR(36),
     UserId VARCHAR(36),
     MovieId VARCHAR(36),
     RatingValue INT
 );
 
-CREATE TABLE Clerks (
+CREATE TABLE Clerk (
     Id VARCHAR(36),
     Username VARCHAR(100),
     Password VARCHAR(100)
 );
 
-CREATE TABLE Transactions (
+CREATE TABLE Transaction (
     Id VARCHAR(36),
     ClerkId VARCHAR(36),
     TransactionDate DATE,
@@ -92,49 +92,54 @@ CREATE TABLE Transactions (
 
 ```
 ```sql
-INSERT INTO Users (Id, Username, Password, Email, Rating) VALUES 
+INSERT INTO User (Id, Username, Password, Email, Rating) VALUES 
 ('1', 'Alice', 'password123', 'alice@example.com', 5),
 ('2', 'Bob', 'password456', 'bob@example.com', 4);
 
-INSERT INTO Movies (Id, Title, Genre, Director, LeadActor) VALUES 
+INSERT INTO Movie (Id, Title, Genre, Director, LeadActor) VALUES 
 ('1', 'Inception', 'Sci-Fi', 'Christopher Nolan', 'Leonardo DiCaprio'),
 ('2', 'The Matrix', 'Sci-Fi', 'Wachowski Sisters', 'Keanu Reeves');
 
-INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES 
+INSERT INTO Rental (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES 
 ('1', '1', '1', '2023-01-01', '2023-01-07', 0.00),
 ('2', '2', '2', '2023-01-03', '2023-01-10', 2.50);
 
-INSERT INTO Ratings (Id, UserId, MovieId, RatingValue) VALUES 
+INSERT INTO Rating (Id, UserId, MovieId, RatingValue) VALUES 
 ('1', '1', '1', 5),
 ('2', '2', '2', 4);
 
-INSERT INTO Clerks (Id, Username, Password) VALUES 
+INSERT INTO Clerk (Id, Username, Password) VALUES 
 ('1', 'Clerk1', 'clerkpass123'),
 ('2', 'Clerk2', 'clerkpass456');
 
-INSERT INTO Transactions (Id, ClerkId, TransactionDate, Description) VALUES 
+INSERT INTO Transaction (Id, ClerkId, TransactionDate, Description) VALUES 
 ('1', '1', '2023-01-02', 'Rental transaction for Inception'),
 ('2', '2', '2023-01-04', 'Rental transaction for The Matrix');
 
 ```
 ```sql
-SELECT * FROM Users;
-SELECT * FROM Movies WHERE Genre = 'Sci-Fi';
+SELECT * FROM User;
+SELECT * FROM Movie WHERE Genre = 'Sci-Fi';
 
 ```
 ```sql
-UPDATE Rentals SET LateFees = 5.00 WHERE Id = '2';
-DELETE FROM Users WHERE Username = 'Bob';
+UPDATE Rental SET LateFees = 5.00 WHERE Id = '2';
+DELETE FROM User WHERE Username = 'Bob';
 
 ```
 ```sql
-SELECT Users.Username, Movies.Title 
-FROM Users
-JOIN Rentals ON Users.Id = Rentals.UserId
-JOIN Movies ON Rentals.MovieId = Movies.Id;
+SELECT User.Username, Movie.Title 
+FROM User
+JOIN Rental ON User.Id = Rental.UserId
+JOIN Movie ON Rental.MovieId = Movie.Id;
 
 ```
+```sql
+SELECT Title, Genre 
+FROM Movie 
+WHERE Id IN (SELECT MovieId FROM Rental WHERE LateFees > 0);
 
+```
 ___
 # Kick off Retrospective #
 
