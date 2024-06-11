@@ -59,3 +59,56 @@ SELECT * FROM Clerk LIMIT 5;
 SET GLOBAL local_infile=0;
 
 ```
+
+```sql
+RENAME TABLE User to Users
+RENAME TABLE Movie to Movies
+RENAME TABLE Rental to Rentals
+RENAME TABLE Rating to Ratings
+RENAME TABLE Clerk to Clerks
+RENAME TABLE Transaction to Transactions;
+
+```
+
+```sql
+ALTER TABLE Users
+DROP Rating
+ALTER COLUMN Id int; (+ auto increment, PK)
+Add constraint unique to username and email
+
+```
+```sql
+ALTER TABLE Movies
+RENAME COLUMN LeadActor to Year
+ALTER COLUMN Id int (+ auto increment, PK)
+ALTER COLUMN Year date
+ALTER COLUMN Title VARCHAR(100); 
+
+```
+```sql
+ALTER TABLE Rentals
+ALTER COLUMN Id int (+ auto increment, PK)
+DROP COLUMN LateFees
+ALTER COLUMN RentalDate (foreign key from transactions?)
+ADD CONSTRAINT FK_User
+FOREIGN KEY (UserId) REFERENCES Users(Id)
+ADD CONSTRAINT FK_Movie
+FOREIGN KEY (MovieId) REFERENCES Movies(Id)
+
+```
+```sql
+ALTER TABLE Ratings
+ALTER COLUMN RatingValue ENUM (1-10)
+
+```
+```sql
+ALTER TABLE Clerks
+ALTER COLUMN Id int (+ auto increment, PK)
+ALTER COLUMN Username UNIQUE
+
+```
+```sql
+ALTER TABLE Transactions
+ALTER COLUMN TransactionDate ADD CONSTRAINT Default TODAY()
+
+```
