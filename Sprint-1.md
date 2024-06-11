@@ -48,7 +48,7 @@ USE MovieRental;
 ```
 ```sql
 CREATE TABLE User (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     Username VARCHAR(100),
     Password VARCHAR(100),
     Email VARCHAR(100),
@@ -56,7 +56,7 @@ CREATE TABLE User (
 );
 
 CREATE TABLE Movie (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     Title VARCHAR(200),
     Genre VARCHAR(100),
     Director VARCHAR(100),
@@ -64,7 +64,7 @@ CREATE TABLE Movie (
 );
 
 CREATE TABLE Rental (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     UserId VARCHAR(36),
     MovieId VARCHAR(36),
     RentalDate DATE,
@@ -73,20 +73,20 @@ CREATE TABLE Rental (
 );
 
 CREATE TABLE Rating (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     UserId VARCHAR(36),
     MovieId VARCHAR(36),
     RatingValue INT
 );
 
 CREATE TABLE Clerk (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     Username VARCHAR(100),
     Password VARCHAR(100)
 );
 
 CREATE TABLE Transaction (
-    Id VARCHAR(36) PRIMARY KEY,
+    Id VARCHAR(36),
     ClerkId VARCHAR(36),
     TransactionDate DATE,
     Description TEXT
