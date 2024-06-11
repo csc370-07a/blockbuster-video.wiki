@@ -37,11 +37,6 @@ From there we explored collaborative ERD tooling and settled on Lucid.app where 
 
 ___
 
-# Video #
-
-Finally, we produced a video that highlights some queries that demonstrate the competencies that we have developed thus far which can be found here.
-
-___
 
 # SQL Queries #
 Additionally, the queries used in the video can be found below:
@@ -49,7 +44,8 @@ Additionally, the queries used in the video can be found below:
 ```sql
 CREATE DATABASE MovieRental;
 USE MovieRental;
-
+```
+```sql
 CREATE TABLE User (
     Id VARCHAR(36) PRIMARY KEY,
     Username VARCHAR(100),
@@ -72,18 +68,14 @@ CREATE TABLE Rental (
     MovieId VARCHAR(36),
     RentalDate DATE,
     DueDate DATE,
-    LateFees DECIMAL(5,2),
-    FOREIGN KEY (UserId) REFERENCES User(Id),
-    FOREIGN KEY (MovieId) REFERENCES Movie(Id)
+    LateFees DECIMAL(5,2)
 );
 
 CREATE TABLE Rating (
     Id VARCHAR(36) PRIMARY KEY,
     UserId VARCHAR(36),
     MovieId VARCHAR(36),
-    RatingValue INT,
-    FOREIGN KEY (UserId) REFERENCES User(Id),
-    FOREIGN KEY (MovieId) REFERENCES Movie(Id)
+    RatingValue INT
 );
 
 CREATE TABLE Clerk (
@@ -96,10 +88,10 @@ CREATE TABLE Transaction (
     Id VARCHAR(36) PRIMARY KEY,
     ClerkId VARCHAR(36),
     TransactionDate DATE,
-    Description TEXT,
-    FOREIGN KEY (ClerkId) REFERENCES Clerk(Id)
+    Description TEXT
 );
-
+```
+```sql
 INSERT INTO User (Id, Username, Password, Email, Rating) VALUES 
 ('1', 'Alice', 'password123', 'alice@example.com', 5),
 ('2', 'Bob', 'password456', 'bob@example.com', 4);
@@ -123,27 +115,22 @@ INSERT INTO Clerk (Id, Username, Password) VALUES
 INSERT INTO Transaction (Id, ClerkId, TransactionDate, Description) VALUES 
 ('1', '1', '2023-01-02', 'Rental transaction for Inception'),
 ('2', '2', '2023-01-04', 'Rental transaction for The Matrix');
-
+```
+```sql
 SELECT * FROM User;
 SELECT * FROM Movie WHERE Genre = 'Sci-Fi';
-
+```
+```sql
 UPDATE Rental SET LateFees = 5.00 WHERE Id = '2';
 DELETE FROM User WHERE Username = 'Bob';
-
+```
+```sql
 SELECT User.Username, Movie.Title 
 FROM User
 JOIN Rental ON User.Id = Rental.UserId
 JOIN Movie ON Rental.MovieId = Movie.Id;
-
-SELECT Title, Genre 
-FROM Movie 
-WHERE Id IN (SELECT MovieId FROM Rental WHERE LateFees > 0);
-
-SELECT Genre, COUNT(*) as NumberOfMovies 
-FROM Movie 
-GROUP BY Genre 
-HAVING COUNT(*) > 1;
 ```
+
 ___
 # Kick off Retrospective #
 
