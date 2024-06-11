@@ -1,5 +1,3 @@
-# Sprint 1 #
-
 For this sprint we start with a prioritization technique called the MoSCoW method where we decided which business requirements were the most important for this sprint.
 
 | **Must Have**                                      | **Should Have**                                      |
