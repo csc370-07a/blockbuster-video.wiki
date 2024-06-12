@@ -135,3 +135,8 @@ GROUP BY Genre
 HAVING COUNT(*) > 1;
 
 ```
+
+# Sprint 3 Goals
+
+- abc
+- 123
