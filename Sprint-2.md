@@ -70,6 +70,18 @@ RENAME TABLE Transaction to Transactions;
 
 ```
 
+Sub Queries
+```sql
+SELECT Title, Genre
+FROM Movies
+WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
+
+```
+Group By, Count, Max
+```sql
+test
+
+```
 ```sql
 ALTER TABLE Users
 DROP Rating
