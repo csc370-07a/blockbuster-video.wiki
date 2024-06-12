@@ -127,7 +127,7 @@ FROM Movies
 WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
 
 ```
-Group By, Count, Max
+## Group By, Count, Max
 ```sql
 SELECT Genre, COUNT(*) as NumberOfMovies 
 FROM Movie 
