@@ -1,3 +1,6 @@
+# Modifications to SQL
+
+## Load CSV scripts
 ```sql
 USE MovieRental;
 SET GLOBAL local_infile=1;
@@ -60,6 +63,8 @@ SET GLOBAL local_infile=0;
 
 ```
 
+## Renaming Tables
+
 ```sql
 RENAME TABLE User to Users
 RENAME TABLE Movie to Movies
@@ -70,23 +75,7 @@ RENAME TABLE Transaction to Transactions;
 
 ```
 
-Sub Queries
-```sql
-SELECT Title, Genre
-FROM Movies
-WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
-
-```
-Group By, Count, Max
-```sql
-SELECT Genre, COUNT(*) as NumberOfMovies 
-FROM Movie 
-GROUP BY Genre 
-HAVING COUNT(*) > 1;
-
-```
-
-Modifying the Table Structure a Little
+## Alter Tables
 ```sql
 ALTER TABLE Users
 DROP Rating
@@ -127,5 +116,22 @@ ALTER COLUMN Username UNIQUE
 ```sql
 ALTER TABLE Transactions
 ALTER COLUMN TransactionDate ADD CONSTRAINT Default TODAY()
+
+```
+# Demoing Advanced SQL Queries
+
+## Sub Queries
+```sql
+SELECT Title, Genre
+FROM Movies
+WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
+
+```
+Group By, Count, Max
+```sql
+SELECT Genre, COUNT(*) as NumberOfMovies 
+FROM Movie 
+GROUP BY Genre 
+HAVING COUNT(*) > 1;
 
 ```
