@@ -79,7 +79,10 @@ WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
 ```
 Group By, Count, Max
 ```sql
-test
+SELECT Genre, COUNT(*) as NumberOfMovies 
+FROM Movie 
+GROUP BY Genre 
+HAVING COUNT(*) > 1;
 
 ```
 ```sql
