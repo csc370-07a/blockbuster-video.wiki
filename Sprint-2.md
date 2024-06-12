@@ -85,6 +85,8 @@ GROUP BY Genre
 HAVING COUNT(*) > 1;
 
 ```
+
+Modifying the Table Structure a Little
 ```sql
 ALTER TABLE Users
 DROP Rating
