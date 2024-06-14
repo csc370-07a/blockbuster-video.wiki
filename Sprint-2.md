@@ -112,8 +112,9 @@ ADD CONSTRAINT u_email UNIQUE (Email);
 ```
 ```sql
 ALTER TABLE Movies
-RENAME COLUMN LeadActor to Year
-MODIFY Year date
+RENAME COLUMN LeadActor to Year;
+ALTER TABLE Movies
+MODIFY Year int;
 MODIFY Id int
 ADD PRIMARY KEY (Id)
 MODIFY COLUMN Id INT AUTO_INCREMENT
