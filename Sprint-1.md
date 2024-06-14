@@ -47,7 +47,7 @@ USE MovieRentals;
 ```sql
 CREATE TABLE User (
     Id VARCHAR(36),
-    Username VARCHAR(100),
+    Username VARCHAR(25),
     Password VARCHAR(100),
     Email VARCHAR(100),
     Rating INT
@@ -55,7 +55,7 @@ CREATE TABLE User (
 
 CREATE TABLE Movie (
     Id VARCHAR(36),
-    Title VARCHAR(200),
+    Title VARCHAR(100),
     Genre VARCHAR(100),
     Director VARCHAR(100),
     LeadActor VARCHAR(100)
@@ -79,7 +79,7 @@ CREATE TABLE Rating (
 
 CREATE TABLE Clerk (
     Id VARCHAR(36),
-    Username VARCHAR(100),
+    Username VARCHAR(25),
     Password VARCHAR(100)
 );
 
