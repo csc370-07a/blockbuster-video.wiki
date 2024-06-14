@@ -4,6 +4,19 @@
 
 ![EDR-Sprint2](https://github.com/csc370-07a/blockbuster-video/assets/60272930/fc9c70b8-cd1c-4f5b-9f0f-2003bcb4bc3f)
 
+We made many changes to the Schema. An exhaustive list follows:
+- Rename all tables to pluralize
+- Update all ID attributes to int with Autoincrement
+- Update all attributes with real MariaDB datatypes
+- Update all attributes with PK / FK, Not Null, Unique constraints as necessary
+- Drop Ratings from Users
+- Drop LeadActor from Movies
+- Add Year to Movies
+- Drop LateFees, RentalDate from Rentals
+- Add TransactionId to Rentals
+- Drop Description from Transactions
+- Add RentalId to Transactions
+
 ## Load CSV scripts
 ```sql
 USE MovieRental;
