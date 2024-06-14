@@ -130,19 +130,6 @@ MODIFY COLUMN Title VARCHAR(100) NOT NULL;
 
 ```
 ```sql
-ALTER TABLE Rentals
-MODIFY Id int
-ADD PRIMARY KEY (Id)
-MODIFY COLUMN Id INT AUTO_INCREMENT
-DROP COLUMN LateFees
-MODIFY RentalDate (foreign key from transactions?)
-ADD CONSTRAINT FK_User
-FOREIGN KEY (UserId) REFERENCES Users(Id)
-ADD CONSTRAINT FK_Movie
-FOREIGN KEY (MovieId) REFERENCES Movies(Id)
-
-```
-```sql
 ALTER TABLE Ratings
 MODIFY Id INT;
 ALTER TABLE Ratings
@@ -172,6 +159,19 @@ MODIFY Username UNIQUE
 ```sql
 ALTER TABLE Transactions
 MODIFY TransactionDate ADD CONSTRAINT Default TODAY()
+
+```
+```sql
+ALTER TABLE Rentals
+MODIFY Id int
+ADD PRIMARY KEY (Id)
+MODIFY COLUMN Id INT AUTO_INCREMENT
+DROP COLUMN LateFees
+MODIFY RentalDate (foreign key from transactions?)
+ADD CONSTRAINT FK_User
+FOREIGN KEY (UserId) REFERENCES Users(Id)
+ADD CONSTRAINT FK_Movie
+FOREIGN KEY (MovieId) REFERENCES Movies(Id)
 
 ```
 # Demoing Advanced SQL Queries
