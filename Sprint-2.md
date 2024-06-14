@@ -165,7 +165,21 @@ ADD CONSTRAINT u_username UNIQUE (Username);
 ```
 ```sql
 ALTER TABLE Transactions
-MODIFY TransactionDate ADD CONSTRAINT Default TODAY()
+MODIFY Id INT;
+ALTER TABLE Transactions
+ADD PRIMARY KEY (Id);
+ALTER TABLE Transactions
+MODIFY COLUMN Id INT AUTO_INCREMENT;
+ALTER TABLE Transactions
+MODIFY ClerkId INT;
+ALTER TABLE Transactions
+MODIFY RentalId INT;
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_clerks FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
+ALTER TABLE Transactions
+MODIFY COLUMN TransactionDate DATE NOT NULL;
 
 ```
 ```sql
