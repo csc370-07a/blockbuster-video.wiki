@@ -83,11 +83,11 @@ SET GLOBAL local_infile=0;
 ## Renaming Tables
 
 ```sql
-RENAME TABLE User to Users
-RENAME TABLE Movie to Movies
-RENAME TABLE Rental to Rentals
-RENAME TABLE Rating to Ratings
-RENAME TABLE Clerk to Clerks
+RENAME TABLE User to Users;
+RENAME TABLE Movie to Movies;
+RENAME TABLE Rental to Rentals;
+RENAME TABLE Rating to Ratings;
+RENAME TABLE Clerk to Clerks;
 RENAME TABLE Transaction to Transactions;
 
 ```
