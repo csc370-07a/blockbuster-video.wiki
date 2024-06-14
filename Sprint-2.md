@@ -165,6 +165,10 @@ ADD CONSTRAINT fk_movies1 FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 ```
 ```sql
 ALTER TABLE Transactions
+DROP Description;
+ALTER TABLE Transactions
+ADD COLUMN RentalId INT;
+ALTER TABLE Transactions
 MODIFY Id INT;
 ALTER TABLE Transactions
 ADD PRIMARY KEY (Id);
@@ -178,6 +182,8 @@ ALTER TABLE Transactions
 MODIFY COLUMN TransactionDate DATE NOT NULL;
 ALTER TABLE Transactions
 ADD CONSTRAINT fk_clerks FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
 
 ```
 ```sql
