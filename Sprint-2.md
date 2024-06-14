@@ -1,5 +1,9 @@
 # Modifications to SQL
 
+## Updated ERD
+
+![EDR-Sprint2](https://github.com/csc370-07a/blockbuster-video/assets/60272930/fc9c70b8-cd1c-4f5b-9f0f-2003bcb4bc3f)
+
 ## Load CSV scripts
 ```sql
 USE MovieRental;
