@@ -130,6 +130,21 @@ MODIFY COLUMN Title VARCHAR(100) NOT NULL;
 
 ```
 ```sql
+ALTER TABLE Clerks
+MODIFY Id INT;
+ALTER TABLE Clerks
+ADD PRIMARY KEY (Id);
+ALTER TABLE Clerks
+MODIFY COLUMN Id INT AUTO_INCREMENT;
+ALTER TABLE Clerks
+MODIFY Username VARCHAR(25);
+ALTER TABLE Clerks
+MODIFY COLUMN Username VARCHAR(25) NOT NULL;
+ALTER TABLE Clerks
+ADD CONSTRAINT u_username UNIQUE (Username);
+
+```
+```sql
 ALTER TABLE Ratings
 MODIFY Id INT;
 ALTER TABLE Ratings
@@ -149,21 +164,6 @@ ADD CONSTRAINT fk_movies FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 
 ```
 ```sql
-ALTER TABLE Clerks
-MODIFY Id INT;
-ALTER TABLE Clerks
-ADD PRIMARY KEY (Id);
-ALTER TABLE Clerks
-MODIFY COLUMN Id INT AUTO_INCREMENT;
-ALTER TABLE Clerks
-MODIFY Username VARCHAR(25);
-ALTER TABLE Clerks
-MODIFY COLUMN Username VARCHAR(25) NOT NULL;
-ALTER TABLE Clerks
-ADD CONSTRAINT u_username UNIQUE (Username);
-
-```
-```sql
 ALTER TABLE Transactions
 MODIFY Id INT;
 ALTER TABLE Transactions
@@ -175,11 +175,9 @@ MODIFY ClerkId INT;
 ALTER TABLE Transactions
 MODIFY RentalId INT;
 ALTER TABLE Transactions
-ADD CONSTRAINT fk_clerks FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
-ALTER TABLE Transactions
-ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
-ALTER TABLE Transactions
 MODIFY COLUMN TransactionDate DATE NOT NULL;
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_clerks FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
 
 ```
 ```sql
@@ -205,6 +203,12 @@ ALTER TABLE Rentals
 ADD CONSTRAINT fk_movies FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 ALTER TABLE Rentals
 ADD CONSTRAINT fk_transactions FOREIGN KEY (TransactionId) REFERENCES Transactions(Id);
+
+```
+```sql
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
+
 
 ```
 # Demoing Advanced SQL Queries
