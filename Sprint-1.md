@@ -40,8 +40,8 @@ ___
 Additionally, the queries used in the video can be found below:
 
 ```sql
-CREATE DATABASE MovieRental;
-USE MovieRental;
+CREATE DATABASE MovieRentals;
+USE MovieRentals;
 
 ```
 ```sql
