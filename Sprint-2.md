@@ -236,6 +236,33 @@ GROUP BY Genre
 HAVING COUNT(*) > 1;
 
 ```
+# Relational Algebra
+## Constraints using Relational Algebra
+We developed several constraints for our database, which we implemented using the above SQL statements. We will use the three following examples to illustrate how these would be expressed with relational algebra:
+```sql
+ADD CONSTRAINT chk_year CHECK (Year > 1888);
+ADD CONSTRAINT chk_rating CHECK (RatingValue BETWEEN 1 AND 10);
+ADD CONSTRAINT fk_users1 FOREIGN KEY (UserId) REFERENCES Users(Id);
+```
+Become, respectively,\
+$\sigma_{Year < 1888} = \varnothing$\
+$\sigma_{RatingValue \ge 10}(\sigma_{RatingValue \le 1}(Ratings)) = \varnothing$, and\
+$\pi_{UserID}(Ratings) \subseteq \pi_{ID}(Users)$
+
+## SQL Queries using Relational Algebra
+The following examples outline how different SQL Queries would be expressed with relational algebra.
+```sql
+SELECT * FROM Movie WHERE Genre = 'Sci-Fi';
+```
+Becomes $\sigma_{Genre = 'Sci-Fi'}(Movies)$, and
+
+```sql
+SELECT User.Username, Movie.Title 
+FROM User
+JOIN Rental ON User.Id = Rental.UserId
+JOIN Movie ON Rental.MovieId = Movie.Id;
+```
+Becomes $\pi_{Username,Title}(User\bowtie(\rho_{ID,MovieID,Title}(\pi_{UserID,MovieID,Title}(Rental\bowtie\rho_{MovieID,Title}(\pi_{ID,Title}(Movie))))))$
 
 # Sprint 3 Goals
 
