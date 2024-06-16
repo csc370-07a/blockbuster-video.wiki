@@ -2,7 +2,7 @@
 
 ## Updated ERD
 
-![ERD-Sprint2](https://github.com/csc370-07a/blockbuster-video/assets/60272930/c6f949bc-f24d-46af-9df5-d0ed70e43718)
+![ERD-Sprint2](https://github.com/csc370-07a/blockbuster-video/assets/60272930/9b2da833-c21e-4111-9ffa-37ca1490bc2d)
 
 We made many changes to the Schema. An exhaustive list follows:
 - Rename all tables to pluralize
