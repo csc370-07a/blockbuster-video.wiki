@@ -60,15 +60,6 @@ IGNORE 1 ROWS;
 
 SELECT * FROM Rating LIMIT 5;
 
-LOAD DATA LOCAL INFILE 'transactions.csv'
-INTO TABLE Transaction
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM Transaction LIMIT 5;
-
 LOAD DATA LOCAL INFILE 'clerks.csv'
 INTO TABLE Clerk
 FIELDS TERMINATED BY ','
@@ -90,7 +81,6 @@ RENAME TABLE Movie to Movies;
 RENAME TABLE Rental to Rentals;
 RENAME TABLE Rating to Ratings;
 RENAME TABLE Clerk to Clerks;
-RENAME TABLE Transaction to Transactions;
 
 ```
 
@@ -168,29 +158,6 @@ ADD CONSTRAINT fk_movies1 FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 
 ```
 ```sql
-ALTER TABLE Transactions
-DROP Description;
-ALTER TABLE Transactions
-ADD COLUMN RentalId INT;
-ALTER TABLE Transactions
-MODIFY Id INT;
-ALTER TABLE Transactions
-ADD PRIMARY KEY (Id);
-ALTER TABLE Transactions
-MODIFY COLUMN Id INT AUTO_INCREMENT;
-ALTER TABLE Transactions
-MODIFY ClerkId INT;
-ALTER TABLE Transactions
-MODIFY RentalId INT;
-ALTER TABLE Transactions
-MODIFY COLUMN TransactionDate DATE NOT NULL;
-ALTER TABLE Transactions
-ADD CONSTRAINT fk_clerks FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
-ALTER TABLE Transactions
-ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
-
-```
-```sql
 ALTER TABLE Rentals
 MODIFY Id INT;
 ALTER TABLE Rentals
@@ -206,19 +173,9 @@ MODIFY UserId INT;
 ALTER TABLE Rentals
 MODIFY MovieId INT;
 ALTER TABLE Rentals
-ADD COLUMN TransactionId INT;
-ALTER TABLE Rentals
 ADD CONSTRAINT fk_users2 FOREIGN KEY (UserId) REFERENCES Users(Id);
 ALTER TABLE Rentals
 ADD CONSTRAINT fk_movies2 FOREIGN KEY (MovieId) REFERENCES Movies(Id);
-ALTER TABLE Rentals
-ADD CONSTRAINT fk_transactions FOREIGN KEY (TransactionId) REFERENCES Transactions(Id);
-
-```
-```sql
-ALTER TABLE Transactions
-ADD CONSTRAINT fk_rentals FOREIGN KEY (RentalId) REFERENCES Rentals(Id);
-
 
 ```
 # Demoing Advanced SQL Queries
