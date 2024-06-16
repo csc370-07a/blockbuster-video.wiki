@@ -10,14 +10,12 @@ We made many changes to the Schema. An exhaustive list follows:
 - Update all attributes with real MariaDB datatypes
 - Update all attributes with PK / FK, Not Null, Unique constraints as necessary
 - Drop Transactions table (for now, entirely duplicated in Rentals)
-- Add RentalDate to Rentals
+- Drop LateFees from Rentals
+- Add TransactionId to Rentals
 - Add ClerkId to Rentals
 - Drop Ratings from Users
 - Drop LeadActor from Movies
 - Add Year to Movies
-- Drop LateFees, RentalDate from Rentals
-- Add TransactionId to Rentals
-
 
 ## Load CSV scripts
 ```sql
@@ -76,6 +74,7 @@ SET GLOBAL local_infile=0;
 ## Renaming Tables
 
 ```sql
+DROP TABLE Transaction;
 RENAME TABLE User to Users;
 RENAME TABLE Movie to Movies;
 RENAME TABLE Rental to Rentals;
@@ -91,11 +90,11 @@ MODIFY Id INT;
 ALTER TABLE Users
 ADD PRIMARY KEY (Id);
 ALTER TABLE Users
-MODIFY COLUMN Id INT AUTO_INCREMENT;
+MODIFY Id INT AUTO_INCREMENT;
 ALTER TABLE Users
 DROP Rating;
 ALTER TABLE Users
-MODIFY COLUMN Password VARCHAR(100) NOT NULL;
+MODIFY Password VARCHAR(100) NOT NULL;
 ALTER TABLE Users
 ADD CONSTRAINT u_username UNIQUE (Username);
 ALTER TABLE Users
@@ -108,9 +107,9 @@ MODIFY Id INT;
 ALTER TABLE Movies
 ADD PRIMARY KEY (Id);
 ALTER TABLE Movies
-MODIFY COLUMN Id INT AUTO_INCREMENT;
+MODIFY Id INT AUTO_INCREMENT;
 ALTER TABLE Movies
-RENAME COLUMN LeadActor to Year;
+RENAME LeadActor to Year;
 ALTER TABLE Movies
 MODIFY Year INT;
 ALTER TABLE Movies
@@ -131,9 +130,9 @@ MODIFY COLUMN Id INT AUTO_INCREMENT;
 ALTER TABLE Clerks
 MODIFY Username VARCHAR(25);
 ALTER TABLE Clerks
-MODIFY COLUMN Username VARCHAR(25) NOT NULL;
+MODIFY Username VARCHAR(25) NOT NULL;
 ALTER TABLE Clerks
-MODIFY COLUMN Password VARCHAR(25) NOT NULL;
+MODIFY Password VARCHAR(25) NOT NULL;
 ALTER TABLE Clerks
 ADD CONSTRAINT u_username UNIQUE (Username);
 
@@ -144,7 +143,7 @@ MODIFY Id INT;
 ALTER TABLE Ratings
 ADD PRIMARY KEY (Id);
 ALTER TABLE Ratings
-MODIFY COLUMN Id INT AUTO_INCREMENT;
+MODIFY Id INT AUTO_INCREMENT;
 ALTER TABLE Ratings
 ADD CONSTRAINT chk_rating CHECK (RatingValue BETWEEN 1 AND 10);
 ALTER TABLE Ratings
@@ -163,15 +162,21 @@ MODIFY Id INT;
 ALTER TABLE Rentals
 ADD PRIMARY KEY (Id);
 ALTER TABLE Rentals
-MODIFY COLUMN Id INT AUTO_INCREMENT;
+MODIFY Id INT AUTO_INCREMENT;
 ALTER TABLE Rentals
-DROP COLUMN LateFees;
+DROP LateFees;
 ALTER TABLE Rentals
-DROP COLUMN DueDate;
+MODIFY RentalDate DATE DEFAULT NOW();
+ALTER TABLE Rentals
+MODIFY DueDate DATE DEFAULT (NOW() + INTERVAL 14 DAY);
+ALTER TABLE Rentals
+ADD ClerkId INT;
 ALTER TABLE Rentals
 MODIFY UserId INT;
 ALTER TABLE Rentals
 MODIFY MovieId INT;
+ALTER TABLE Rentals
+ADD CONSTRAINT fk_clerks1 FOREIGN KEY (ClerkId) REFERENCES Clerks(Id);
 ALTER TABLE Rentals
 ADD CONSTRAINT fk_users2 FOREIGN KEY (UserId) REFERENCES Users(Id);
 ALTER TABLE Rentals
