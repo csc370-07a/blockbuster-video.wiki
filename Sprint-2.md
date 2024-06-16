@@ -11,6 +11,7 @@ We made many changes to the Schema. An exhaustive list follows:
 - Update all attributes with PK / FK, Not Null, Unique constraints as necessary
 - Drop Transactions table (for now, entirely duplicated in Rentals)
 - Add RentalDate to Rentals
+- Add ClerkId to Rentals
 - Drop Ratings from Users
 - Drop LeadActor from Movies
 - Add Year to Movies
