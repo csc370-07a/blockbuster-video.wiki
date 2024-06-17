@@ -133,7 +133,7 @@ ADD CONSTRAINT fk_movies2 FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 ```sql
 SET GLOBAL local_infile=1;
 
-LOAD DATA LOCAL INFILE 'clerks.csv'
+LOAD DATA LOCAL INFILE 'blockbuster-video/clerks.csv'
 INTO TABLE Clerks
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
@@ -142,7 +142,7 @@ IGNORE 1 ROWS;
 
 SELECT * FROM Clerks LIMIT 5;
 
-LOAD DATA LOCAL INFILE 'movies.csv'
+LOAD DATA LOCAL INFILE 'blockbuster-video/movies.csv'
 INTO TABLE Movies
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
@@ -151,7 +151,7 @@ IGNORE 1 ROWS;
 
 SELECT * FROM Movies LIMIT 5;
 
-LOAD DATA LOCAL INFILE 'users.csv'
+LOAD DATA LOCAL INFILE 'blockbuster-video/users.csv'
 INTO TABLE Users
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
@@ -160,7 +160,7 @@ IGNORE 1 ROWS;
 
 SELECT * FROM Users LIMIT 5;
 
-LOAD DATA LOCAL INFILE 'rentals.csv'
+LOAD DATA LOCAL INFILE 'blockbuster-video/rentals.csv'
 INTO TABLE Rentals
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
@@ -169,7 +169,7 @@ IGNORE 1 ROWS;
 
 SELECT * FROM Rentals LIMIT 5;
 
-LOAD DATA LOCAL INFILE 'ratings.csv'
+LOAD DATA LOCAL INFILE 'blockbuster-video/ratings.csv'
 INTO TABLE Ratings
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
