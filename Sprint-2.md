@@ -188,7 +188,7 @@ SET GLOBAL local_infile=0;
 ```sql
 SELECT Title, Genre
 FROM Movies
-WHERE Id IN (SELECT MovieId FROM Rentals WHERE LateFees > 0);
+WHERE Id IN (SELECT MovieId FROM Rentals WHERE ClerkId == -1);
 
 ```
 ## Group By, Count, Max
