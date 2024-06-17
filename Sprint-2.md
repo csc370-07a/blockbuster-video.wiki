@@ -227,7 +227,19 @@ JOIN Movie ON Rental.MovieId = Movie.Id;
 ```
 Becomes $\pi_{Username,Title}(User\bowtie(\rho_{ID,MovieID,Title}(\pi_{UserID,MovieID,Title}(Rental\bowtie\rho_{MovieID,Title}(\pi_{ID,Title}(Movie))))))$
 
+# BCNF Normalization
+
+For the sake of brevity we will focus on the Users table. It has been designed in a way so that it conforms to BCNF. When considering the functional dependencies, we need to ensure that for any attribute in a table that can determine the value of another attribute, it must also be able to determine the value of the rest of the attributes in the table. As shown in the ERD, the primary key in each table can determine the value of the other attributes in that table. Also, some attributes like Username in the Users table can determine the other attributes' value. However, none of these attributes can only determine some of the other table attributes without knowing all of them. 
+
+# Recapping Sprint 2 Goals
+
+- [x] Cover an example of one of our tables conforming to BCNF
+- [x] Express some attribute constraints in relational algebra
+- [x] Express some SQL queries in relational algebra
+- [x] Make use of advanced SQL such as ALTER TABLE, GROUP BY, subqueries
+
 # Sprint 3 Goals
 
-- abc
-- 123
+- Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
+- Identify and address scenarios in which ACID properties being violated would results in problems for the user
+- Apply a database log to restore a potentially inconsistent database
