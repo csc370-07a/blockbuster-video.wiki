@@ -28,7 +28,7 @@ RENAME TABLE Clerk to Clerks;
 
 ```
 
-## Alter Tables
+## Alter Tables (including PK, FK, defaults, constraints)
 ```sql
 ALTER TABLE Users
 MODIFY Id INT;
@@ -182,16 +182,13 @@ SET GLOBAL local_infile=0;
 
 ```
 
-# Demoing Advanced SQL Queries
-
-## Sub Queries
+# Advanced SQL Queries
 ```sql
 SELECT Title, Genre
 FROM Movies
 WHERE Id IN (SELECT MovieId FROM Rentals WHERE ClerkId = -1);
 
 ```
-## Group By, Count, Max
 ```sql
 SELECT Genre, COUNT(*) as NumberOfMovies 
 FROM Movies 
