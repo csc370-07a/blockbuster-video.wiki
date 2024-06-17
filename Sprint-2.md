@@ -1,5 +1,3 @@
-# Modifications to SQL
-
 ## Updated ERD
 
 ![ERD-Sprint2](https://github.com/csc370-07a/blockbuster-video/assets/60272930/9b2da833-c21e-4111-9ffa-37ca1490bc2d)
@@ -17,63 +15,10 @@ We made many changes to the Schema. An exhaustive list follows:
 - Drop LeadActor from Movies
 - Add Year to Movies
 
-## Load CSV scripts
-```sql
-USE MovieRental;
-SET GLOBAL local_infile=1;
-
-LOAD DATA LOCAL INFILE 'movies.csv'
-INTO TABLE Movie
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM Movie LIMIT 5;
-
-LOAD DATA LOCAL INFILE 'users.csv'
-INTO TABLE User
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM User LIMIT 5;
-
-LOAD DATA LOCAL INFILE 'rentals.csv'
-INTO TABLE Rental
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM Rental LIMIT 5;
-
-LOAD DATA LOCAL INFILE 'ratings.csv'
-INTO TABLE Rating
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM Rating LIMIT 5;
-
-LOAD DATA LOCAL INFILE 'clerks.csv'
-INTO TABLE Clerk
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 ROWS;
-
-SELECT * FROM Clerk LIMIT 5;
-
-SET GLOBAL local_infile=0;
-
-```
-
 ## Renaming Tables
 
 ```sql
+USE MovieRentals;
 DROP TABLE Transaction;
 RENAME TABLE User to Users;
 RENAME TABLE Movie to Movies;
@@ -183,6 +128,60 @@ ALTER TABLE Rentals
 ADD CONSTRAINT fk_movies2 FOREIGN KEY (MovieId) REFERENCES Movies(Id);
 
 ```
+
+## Load CSV scripts
+```sql
+SET GLOBAL local_infile=1;
+
+LOAD DATA LOCAL INFILE 'clerks.csv'
+INTO TABLE Clerks
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+
+SELECT * FROM Clerks LIMIT 5;
+
+LOAD DATA LOCAL INFILE 'movies.csv'
+INTO TABLE Movies
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+
+SELECT * FROM Movies LIMIT 5;
+
+LOAD DATA LOCAL INFILE 'users.csv'
+INTO TABLE Users
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+
+SELECT * FROM Users LIMIT 5;
+
+LOAD DATA LOCAL INFILE 'rentals.csv'
+INTO TABLE Rentals
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+
+SELECT * FROM Rentals LIMIT 5;
+
+LOAD DATA LOCAL INFILE 'ratings.csv'
+INTO TABLE Ratings
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+
+SELECT * FROM Ratings LIMIT 5;
+
+SET GLOBAL local_infile=0;
+
+```
+
 # Demoing Advanced SQL Queries
 
 ## Sub Queries
