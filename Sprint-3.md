@@ -1,0 +1,1 @@
+TODO: You should plan for the upcoming sprint to cover lessons and competencies up to and including the first two lessons of Advanced Relational Design.
