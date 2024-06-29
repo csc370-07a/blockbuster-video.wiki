@@ -71,7 +71,7 @@ TODO: Add content for ACID properties and transactions.Acid Properties and Trans
 
 TODO: Add content for complex SQL queries.
 
-# Sprint 3 Goals
+# Recapping sprint 3 Goals
 
     Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
 
@@ -82,3 +82,25 @@ TODO: Add content for complex SQL queries.
     Views
 
     Indexes
+
+# Planning for Sprint 4:
+
+TODO:
+
+Advanced Conceptual Design:
+
+    Uses inheritance notions: Incorporate inheritance and weak entity sets into database design
+
+    Evaluates quality: Evaluate an ERD with respect to a canonical set of design principles
+
+    Minimality, Readability, Extensibility, maybe a couple more
+
+Advanced Relational Design:
+
+    Connects conceptual-logical: Read FD's out of an ERD and reverse engineers relations to an ERD
+
+    Simplifies FD's: Calculate a minimal basis for a set of FD's
+
+    Preserves FD's: Check if a decomposition preserves FD's and decompose into third normal form (3NF) if appropriate
+
+    Preserves MVD's: Check if a decomposition preserves multi-value dependencies (MVD's) and decompose into 4NF if appropriate
