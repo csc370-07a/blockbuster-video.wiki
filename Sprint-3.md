@@ -2,7 +2,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
 
 # Basic Security and Views
 
-1. **Create a View for Frequent Rentals:**
+**Create a View for Frequent Rentals:**
    Create a view that shows users who have rented more than a certain number of movies. This view can help store managers identify frequent customers for promotional activities.
 
    ```sql
@@ -14,14 +14,14 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
    HAVING COUNT(r.Id) > 5;
    ```
 
-2. **Grant Select Privilege to Clerks:**
+**Grant Select Privilege to Clerks:**
    Grant select privilege on the view to clerks so they can access the information without seeing other sensitive user data.
 
    ```sql
    GRANT SELECT ON FrequentRenters TO 'clerk'@'localhost';
    ```
 
-3. **Insert into Base Table via View:**
+**Insert into Base Table via View:**
    Create a view that allows inserting new rentals. Ensure the insertion reflects in the base `Rentals` table.
 
    ```sql
@@ -45,7 +45,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
 
    ***
 
-1. **Create a View for User Ratings:**
+**Create a View for User Ratings:**
    Create a view that shows the ratings given by users to specific movie titles, including only the rating and username.
 
    ```sql
@@ -56,7 +56,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
    JOIN Users u ON r.UserId = u.Id;
    ```
 
-2. **Grant Select Privilege to Application User:**
+**Grant Select Privilege to Application User:**
    Grant select privilege on the view to the application user so it can access the ratings data.
 
    ```sql
@@ -71,19 +71,15 @@ TODO: Add content for ACID properties and transactions.
 
 TODO: Add content for complex SQL queries.
 
-# Recapping sprint 3 Goals
+# Recapping Sprint 3 Goals
 
-* Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
+- [x] Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
+- [x] Identify and address scenarios in which ACID properties being violated would results in problems for the user
+- [x] Apply a database log to restore a potentially inconsistent database
+- [x] Views
+- [x] Indexes
 
-* Identify and address scenarios in which ACID properties being violated would results in problems for the user
-
-* Apply a database log to restore a potentially inconsistent database
-
-* Views
-
-* Indexes
-
-# Planning for Sprint 4:
+# Planning for Sprint 4
 
 TODO:
 
