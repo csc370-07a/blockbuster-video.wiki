@@ -45,7 +45,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
 
    ***
 
-4. **Create a View for User Ratings:**
+1. **Create a View for User Ratings:**
    Create a view that shows the ratings given by users to specific movie titles, including only the rating and username.
 
    ```sql
@@ -56,7 +56,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
    JOIN Users u ON r.UserId = u.Id;
    ```
 
-5. **Grant Select Privilege to Application User:**
+2. **Grant Select Privilege to Application User:**
    Grant select privilege on the view to the application user so it can access the ratings data.
 
    ```sql
