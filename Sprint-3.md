@@ -65,7 +65,7 @@ TODO: You should plan for the upcoming sprint to cover lessons and competencies 
 
 # ACID Properties and Transactions
 
-TODO: Add content for ACID properties and transactions.Acid Properties and Transactions
+TODO: Add content for ACID properties and transactions.
 
 # Complex SQL Queries
 
@@ -73,15 +73,15 @@ TODO: Add content for complex SQL queries.
 
 # Recapping sprint 3 Goals
 
-    Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
+* Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
 
-    Identify and address scenarios in which ACID properties being violated would results in problems for the user
+* Identify and address scenarios in which ACID properties being violated would results in problems for the user
 
-    Apply a database log to restore a potentially inconsistent database
+* Apply a database log to restore a potentially inconsistent database
 
-    Views
+* Views
 
-    Indexes
+* Indexes
 
 # Planning for Sprint 4:
 
@@ -89,18 +89,18 @@ TODO:
 
 Advanced Conceptual Design:
 
-    Uses inheritance notions: Incorporate inheritance and weak entity sets into database design
+* Uses inheritance notions: Incorporate inheritance and weak entity sets into database design
 
-    Evaluates quality: Evaluate an ERD with respect to a canonical set of design principles
+* Evaluates quality: Evaluate an ERD with respect to a canonical set of design principles
 
-    Minimality, Readability, Extensibility, maybe a couple more
+* Minimality, Readability, Extensibility, maybe a couple more
 
 Advanced Relational Design:
 
-    Connects conceptual-logical: Read FD's out of an ERD and reverse engineers relations to an ERD
+* Connects conceptual-logical: Read FD's out of an ERD and reverse engineers relations to an ERD
 
-    Simplifies FD's: Calculate a minimal basis for a set of FD's
+* Simplifies FD's: Calculate a minimal basis for a set of FD's
 
-    Preserves FD's: Check if a decomposition preserves FD's and decompose into third normal form (3NF) if appropriate
+* Preserves FD's: Check if a decomposition preserves FD's and decompose into third normal form (3NF) if appropriate
 
-    Preserves MVD's: Check if a decomposition preserves multi-value dependencies (MVD's) and decompose into 4NF if appropriate
+* Preserves MVD's: Check if a decomposition preserves multi-value dependencies (MVD's) and decompose into 4NF if appropriate
