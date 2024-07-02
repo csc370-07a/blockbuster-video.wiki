@@ -1,5 +1,47 @@
 TODO: You should plan for the upcoming sprint to cover lessons and competencies up to and including the first two lessons of Advanced Relational Design.
 
+# Logging + Recovery
+
+**Apply a database log to restore a potentially inconsistent database**
+   We will simulate a hypothetical situation where a user has a favourite movie that should be rated at least as high as any other movie they rate. Assume that they currently give Star Wars a rating of 8 and, for simplicity, that they've only given it 1 rating.
+
+```sql
+   START TRANSACTION;
+   
+   SET @FavouriteMovieRating = 
+       (SELECT `RatingValue`
+        FROM Ratings
+        JOIN Movies ON Movies.Id = Ratings.MovieId
+        WHERE Movies.Title LIKE "Star Wars" and Ratings.UserId = 1234;)
+
+   SET @NewRating = 9
+
+   UPDATE Ratings
+   SET RatingValue = @NewRating
+   WHERE id = 5678;
+
+   if @NewRating > @FavouriteMovieRating THEN
+      UPDATE Ratings
+      JOIN Movies ON Movies.Id = Ratings.MovieId
+      SET RatingValue = @NewRating
+      WHERE Movies.Title LIKE "Star Wars" and Ratings.UserId = 1234;
+
+   COMMIT;
+   ```
+Given this transaction, if the power goes out before the Star Wars rating is written to disk, then the user will have a rating higher than their Star Wars rating. This can also be seen if we write the transaction in terms of primitive operations, using an Undo Logging Approach (looking at only read/write primitives for simplicity):
+
+| Operation | Memory NewRating | Memory FavouriteMovieRating | Disk NewRating | Disk FavouriteMovieRating | Log |
+|----|--------|------|-----|-----|-----|
+| | | | | | < START T> |
+| WRITE(NewRating, 9) | 9 | 8 | 0 | 8 | < T, NewRatingValue, 0 > |
+| WRITE(FavouriteMovieRating, 9) | 9 | 9 | 0 | 8 | < T, FavouriteMovieRating, 8 > |
+| OUTPUT(NewRating) | 9 | 9 | 9 | 8 | |
+| OUTPUT(FavouriteMovieRating) | 9 | 9 | 9 | 9 | |
+| | | | | | < COMMIT T> |
+| FLUSH LOG | | | | | |
+
+Looking at the operations, we can see that the aforementioned inconsistent state would be reached if the power were to go out between the two OUTPUT operations. Using the accompanying log however, the changes could be reverted by returning the user's new RatingValue to its original value of 0, and their Star Wars RatingValue to its value of 8, at which point the transaction could be retried.
+
 # Basic Security and Views
 
 **Create a View for Frequent Rentals:**
