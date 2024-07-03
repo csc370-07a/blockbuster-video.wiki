@@ -110,12 +110,10 @@ Since there may be several users accessing and making changes simultaneously, it
 ```sql
 INSERT INTO Movies (Id, Title, Genre, Director, Year) VALUES  
 (123, ‘Star Wars’, 'Sci-Fi', 'George Lucas', 1977); 
-
 INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
-('3', '123', ‘1’); 
-
+(3, 123, 1); 
 INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
-('4', '123', ‘2’); 
+(4, 123, 2); 
 ```
 
 Due to constraints based on inventory, we know that this is not allowed and should not be possible. Allowing both to occur would put us at risk of not guaranteeing ACID properties. Using a transaction for these inserts would help to ensure that the queries follow these properties. 
@@ -130,16 +128,14 @@ With regards to isolation, users should not be aware of other users making queri
 START TRANSACTION; 
 
 INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
-('3', '123', ‘1’); 
-
+(3, 123, 1); 
 INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
-('4', '123', ‘2’); 
+(4, 123, 2); 
 
-COMMIT;  
+COMMIT; 
 ```
 
 Similarly, another example of satisfying the ACID properties is the constraint put in place on the Ratings table. Since the rating feature is meant to have each movie be able to receive a rating on a scale of one to ten, entries that give a rating outside of this range will be rejected due to the constraint set on the RatingValue attribute in the Ratings table. This demonstrates consistency in our database, since having any values that don’t fall into the specified range would cause a violation and would not be allowed in the database. 
-
 
 # Goal 4: Indexes
 
