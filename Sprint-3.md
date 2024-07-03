@@ -107,32 +107,36 @@ Looking at the operations, we can see that the aforementioned inconsistent state
 
 Since there may be several users accessing and making changes simultaneously, it's critical that our database conforms to the ACID properties. For example, consider two users who want to rent the same movie: 
 
- 
 ```sql
+INSERT INTO Movies (Id, Title, Genre, Director, Year) VALUES  
+(123, ‘Star Wars’, 'Sci-Fi', 'George Lucas', 1977); 
 
-INSERT INTO Movies (Id, Title, Genre, Director, LeadActor) VALUES  
-('3', Star Wars, 'Sci-Fi', 'George Lucas', 'Mark Hamill'); 
-INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
-('3', '3', '2024-01-01', '2024-01-07', 0.00); 
-INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
-('3', '4', '2024-01-01', '2024-01-07', 0.00); 
+INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
+('3', '123', ‘1’); 
 
+INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
+('4', '123', ‘2’); 
 ```
 
-Due to constraints based on inventory, we know that this is not allowed and should not be possible. Allowing both to occur would violate the isolation principle, which is why there is a foreign key reference from the ID in the rentals table to the Id in the movies table. If a transaction is used, it will ensure the first insert statement is fully completed, allowing both the Id value to autoincrement, as well as the corresponding movie to already be referenced by a foreign key from an entry in the Rentals table all before the next insert starts. 
+Due to constraints based on inventory, we know that this is not allowed and should not be possible. Allowing both to occur would put us at risk of not guaranteeing ACID properties. Using a transaction for these inserts would help to ensure that the queries follow these properties. 
 
- 
+For atomicity, we need to have either all the queries be completed, or none of them. Since the same movie should not be able to be rented out multiple times at once, the foreign key constraint will catch the error and prevent any of the queries in the transaction from completing, thus ensuring atomicity.  
+
+For consistency, we need for the database not to be in an inconsistent state based on what we’ve established. These inserts would clearly be a violation if they were both to be completed since our database has been set up in a way that does not allow for two users to have rented the same movie at the same time. This would also be prevented by having the constraint in place. 
+
+With regards to isolation, users should not be aware of other users making queries simultaneously. By rolling these queries into a single transaction, it ensures they will all be executed together if accepted without any other queries executed in between them. 
+
 ```sql
 START TRANSACTION; 
 
-INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
-('3', '3', '2024-01-01', '2024-01-07', 0.00); 
-INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
-('3', '4', '2024-01-01', '2024-01-07', 0.00); 
+INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
+('3', '123', ‘1’); 
 
-COMMIT; 
+INSERT INTO Rentals (UserId, MovieId, ClerkId) VALUES  
+('4', '123', ‘2’); 
+
+COMMIT;  
 ```
- 
 
 Similarly, another example of satisfying the ACID properties is the constraint put in place on the Ratings table. Since the rating feature is meant to have each movie be able to receive a rating on a scale of one to ten, entries that give a rating outside of this range will be rejected due to the constraint set on the RatingValue attribute in the Ratings table. This demonstrates consistency in our database, since having any values that don’t fall into the specified range would cause a violation and would not be allowed in the database. 
 
