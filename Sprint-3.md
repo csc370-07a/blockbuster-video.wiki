@@ -162,7 +162,7 @@ Now, the user can run queries to view and insert entries into the ratings table.
 
 ```sql
 SELECT * FROM Ratings WHERE RatingValue = 8; 
-INSERT INTO Rating (Id, UserId, MovieId, RatingValue) VALUES  
+INSERT INTO Rating (UserId, MovieId, RatingValue) VALUES  
 (1, 2, 8); 
 ```
 
