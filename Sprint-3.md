@@ -157,13 +157,21 @@ Granting a customer account privileges to the Ratings table:
 CREATE USER ‘app_user’@’localhost’ IDENTIFIED BY ‘password’ 
 GRANT SELECT, INSERT ON Ratings TO 'app_user'@'localhost'; 
 ```
-Now, the user can run queries to view and insert entries into the ratings table. For example, they could view all entries in the Ratings table where the listed rating value is 8. 
+
+Now, the user can run queries to view and insert entries into the ratings table. For example, they could view all entries in the Ratings table where the listed rating value is 8, as well as insert into the Ratings table. 
+
 ```sql
 SELECT * FROM Ratings WHERE RatingValue = 8; 
+INSERT INTO Rating (Id, UserId, MovieId, RatingValue) VALUES  
+(1, 2, 8); 
 ```
-**insert example 
-**revoke insert privileges 
 
+Privileges can also be revoked after being granted. For example, the same user who was granted SELECT and INSERT privileges can have their INSERT privilege revoked: 
+
+```sql
+REVOKE INSERT ON Ratings FROM 'app_user'@'localhost' RESTRICT; 
+```
+  
 # Recapping Sprint 3 Goals
 
 - [x] Restrict/Grant data privileges (to admins/users) in the database using the GRANT and REVOKE statements
