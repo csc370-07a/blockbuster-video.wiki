@@ -110,6 +110,7 @@ Looking at the operations, we can see that the aforementioned inconsistent state
 Since there may be several users accessing and making changes simultaneously, it's critical that our database conforms to the ACID properties. For example, consider two users who want to rent the same movie: 
 
  
+```sql
 
 INSERT INTO Movies (Id, Title, Genre, Director, LeadActor) VALUES  
 ('3', Star Wars, 'Sci-Fi', 'George Lucas', 'Mark Hamill'); 
@@ -124,12 +125,13 @@ INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
 ('3', '4', '2024-01-01', '2024-01-07', 0.00); 
 
+```
  
 
 Due to constraints based on inventory, we know that this is not allowed and should not be possible. Allowing both to occur would violate the isolation principle, which is why there is a foreign key reference from the ID in the rentals table to the Id in the movies table. If a transaction is used, it will ensure the first insert statement is fully completed, allowing both the Id value to autoincrement, as well as the corresponding movie to already be referenced by a foreign key from an entry in the Rentals table all before the next insert starts. 
 
  
-
+```sql
 START TRANSACTION; 
 
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
@@ -141,10 +143,12 @@ INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES
 ('3', '4', '2024-01-01', '2024-01-07', 0.00); 
 
 COMMIT; 
-
+```
  
 
 Similarly, another example of satisfying the ACID properties is the constraint put in place on the Ratings table. Since the rating feature is meant to have each movie be able to receive a rating on a scale of one to ten, entries that give a rating outside of this range will be rejected due to the constraint set on the RatingValue attribute in the Ratings table. This demonstrates consistency in our database, since having any values that don’t fall into the specified range would cause a violation and would not be allowed in the database. 
+
+
 # Complex SQL Queries
 
 TODO: Add content for complex SQL queries.
