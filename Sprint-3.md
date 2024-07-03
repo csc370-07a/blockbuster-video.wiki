@@ -114,19 +114,12 @@ Since there may be several users accessing and making changes simultaneously, it
 
 INSERT INTO Movies (Id, Title, Genre, Director, LeadActor) VALUES  
 ('3', Star Wars, 'Sci-Fi', 'George Lucas', 'Mark Hamill'); 
-
- 
-
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
 ('3', '3', '2024-01-01', '2024-01-07', 0.00); 
-
- 
-
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
 ('3', '4', '2024-01-01', '2024-01-07', 0.00); 
 
 ```
- 
 
 Due to constraints based on inventory, we know that this is not allowed and should not be possible. Allowing both to occur would violate the isolation principle, which is why there is a foreign key reference from the ID in the rentals table to the Id in the movies table. If a transaction is used, it will ensure the first insert statement is fully completed, allowing both the Id value to autoincrement, as well as the corresponding movie to already be referenced by a foreign key from an entry in the Rentals table all before the next insert starts. 
 
@@ -136,9 +129,6 @@ START TRANSACTION;
 
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
 ('3', '3', '2024-01-01', '2024-01-07', 0.00); 
-
- 
-
 INSERT INTO Rentals (Id, UserId, MovieId, RentalDate, DueDate, LateFees) VALUES  
 ('3', '4', '2024-01-01', '2024-01-07', 0.00); 
 
