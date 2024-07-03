@@ -1,6 +1,4 @@
-TODO: You should plan for the upcoming sprint to cover lessons and competencies up to and including the first two lessons of Advanced Relational Design.
-
-# Logging + Recovery
+# Goal 1: Logging and Recovery
 
 **Apply a database log to restore a potentially inconsistent database**
    We will simulate a hypothetical situation where a user has a favourite movie that should be rated at least as high as any other movie they rate. Assume that they currently give Star Wars a rating of 8 and, for simplicity, that they've only given it 1 rating.
@@ -42,7 +40,7 @@ Given this transaction, if the power goes out before the Star Wars rating is wri
 
 Looking at the operations, we can see that the aforementioned inconsistent state would be reached if the power were to go out between the two OUTPUT operations. Using the accompanying log however, the changes could be reverted by returning the user's new RatingValue to its original value of 0, and their Star Wars RatingValue to its value of 8, at which point the transaction could be retried.
 
-# Basic Security and Views
+# Goal 2: Views
 
 **Create a View for Frequent Rentals:**
    Create a view that shows users who have rented more than a certain number of movies. This view can help store managers identify frequent customers for promotional activities.
@@ -105,7 +103,7 @@ Looking at the operations, we can see that the aforementioned inconsistent state
    GRANT SELECT ON UserRatings TO 'app_user'@'localhost';
    ```
 
-# ACID Properties and Transactions
+# Goal 3: ACID Properties
 
 Since there may be several users accessing and making changes simultaneously, it's critical that our database conforms to the ACID properties. For example, consider two users who want to rent the same movie: 
 
@@ -139,9 +137,7 @@ COMMIT;
 Similarly, another example of satisfying the ACID properties is the constraint put in place on the Ratings table. Since the rating feature is meant to have each movie be able to receive a rating on a scale of one to ten, entries that give a rating outside of this range will be rejected due to the constraint set on the RatingValue attribute in the Ratings table. This demonstrates consistency in our database, since having any values that don’t fall into the specified range would cause a violation and would not be allowed in the database. 
 
 
-# Complex SQL Queries
-
-TODO: Add content for complex SQL queries.
+# Goal 4: Indexes
 
 # Recapping Sprint 3 Goals
 
