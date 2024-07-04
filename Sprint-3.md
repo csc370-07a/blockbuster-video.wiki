@@ -181,3 +181,10 @@ REVOKE INSERT ON Ratings FROM 'app_user'@'localhost' RESTRICT;
 - [x] Indexes
 
 # Planning for Sprint 4
+
+1. Describe and identify, using a diagram or in words, some examples of weak entity sets and inheritance that exist in our current ERD/Database design 
+1. Construct arguments for 2 aspects of our existing schemata (why we should keep/change) based on the 8 principles of quality design 
+1. Demonstrate the process of computing a minimal basis for an existing relation in our schemata (or use a related but modified relation for demonstration purposes)
+1. Connects conceptual-logical
+1. Preserves FD's
+1. Preserves MVD's 
