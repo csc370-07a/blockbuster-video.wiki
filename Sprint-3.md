@@ -139,8 +139,11 @@ Similarly, another example of satisfying the ACID properties is the constraint p
 
 # Goal 4: Indexes
 
+One of the most frequent queries that may be run on the database is a user searching for a list of movies from a specific genre. If we were to create an index that allows the database to faster retrieve all tuples from a specific genre, this would greatly improve query performance. For our example we will assume that the user has decided that they want to watch a movie from the Thriller genre. 
+
 ![Screenshot 2024-07-03 at 5 21 57 PM](https://github.com/csc370-07a/blockbuster-video/assets/60272930/3d539c0e-5cd3-4b14-ab17-a0ac016ebb8b)
 
+The addition of an index on the genre attribute significantly improved query performance. The EXPLAIN statement output shows the reduction in rows examined from 19 (the entire table) down to 3!
 
 # Goal 5: Managing Access
 
