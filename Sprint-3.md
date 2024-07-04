@@ -139,6 +139,7 @@ Similarly, another example of satisfying the ACID properties is the constraint p
 
 # Goal 4: Indexes
 
+![Screenshot 2024-07-03 at 5 21 57 PM](https://github.com/csc370-07a/blockbuster-video/assets/60272930/3d539c0e-5cd3-4b14-ab17-a0ac016ebb8b)
 
 
 # Goal 5: Managing Access
