@@ -1,7 +1,9 @@
 # Goal 1: Logging and Recovery
 
 **Apply a database log to restore a potentially inconsistent database**
-   We will simulate a hypothetical situation where a user has a favourite movie that should be rated at least as high as any other movie they rate. Assume that they currently give Star Wars a rating of 8 and, for simplicity, that they've only given it 1 rating.
+
+
+We will simulate a hypothetical situation where a user has a favourite movie that should be rated at least as high as any other movie they rate. Assume that they currently give Star Wars a rating of 8 and, for simplicity, that they've only given it 1 rating.
 
 ```sql
    START TRANSACTION;
