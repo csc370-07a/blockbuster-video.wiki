@@ -19,3 +19,13 @@ Tristan
 # Sprint 5 Goals
 
 Tristan
+
+1.
+
+1.
+
+1.
+
+1.
+
+1.
