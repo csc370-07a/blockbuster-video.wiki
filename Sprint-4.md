@@ -20,12 +20,12 @@ Tristan
 
 Tristan
 
-1.
+1. **Third Normal Form**:
 
-1.
+1. **Fourth Normal Form**:
 
-1.
+1. **Check Constraints and Triggers**:
 
-1.
+1. 
 
 1.
