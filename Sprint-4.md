@@ -16,7 +16,7 @@ For example, if we were to implement a membership option for children of registe
 ```sql
 CREATE TABLE Children(ParentId int, Birthdate DATE, Name VARCHAR(60), PRIMARY KEY(ParentId, Name), FOREIGN KEY (ParentId) REFERENCES Users (Id));  
 
-INSERT INTO Children (Username, Password, Email, Birthdate, Name) VALUES (JimmyD, password2, [‘jdoe@gmail.com’,](mailto:%E2%80%98jdoe@gmail.com%E2%80%99) 2009-10-21, ‘Jim Doe’);
+INSERT INTO Children (Username, Password, Email, Birthdate, Name) VALUES (JimmyD, password2, jdoe@gmail.com, 2009-10-21, ‘Jim Doe’);
 ```
 
 # Goal 2: Database Design Quality
