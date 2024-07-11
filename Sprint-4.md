@@ -26,6 +26,6 @@ Tristan
 
 1. **Check Constraints and Triggers**:
 
-1. 
+1. NULL Values
 
-1.
+1. Testing SQL
