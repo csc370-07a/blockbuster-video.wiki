@@ -1,6 +1,24 @@
 # Goal 1: Inheritance and Weak Entity Sets
 
-Gerry
+Inheritance is a method used to represent a subset of entries in an entity set. When some entries need or should have additional attributes, using inheritance will allow for them to inherit all attributes from the parent table, while also maintaining additional attributes specific only to their subset. 
+
+For example, in our database if we wanted to specify that some clerks are also managers, we could create a table for managers that inherits from clerks. The `Managers` table could have its primary key be int `Id`, which would also be a foreign key reference to the `Clerks` table. Another attribute, such as wage, could be included as well: 
+```sql
+CREATE TABLE Managers (Id int PRIMARY KEY, Wage float, FOREIGN KEY (Id) REFERENCES Clerks (Id));
+
+INSERT INTO Managers (Username, Password, Wage) VALUES (‘John Doe’, ‘password’, 23.50); 
+```
+ 
+Weak entity sets are a form of inheritance in which the entity set inheriting from a parent must use a combination of attributes from the parent as well as their own attributes to create a unique identifier. 
+
+For example, if we were to implement a membership option for children of registered users, it could be represented by an entity set that inherits from the Users table, but also includes a birthday attribute, so that children can receive a free rental on their birthday. However, having each child's `Id` be a foreign key reference to their parent is not enough to be unique, since parents may have multiple children who are registered users. As a result, we must also use the name of the child to create a primary key. 
+
+```sql
+CREATE TABLE Children(ParentId int, Birthdate DATE, Name VARCHAR(60), PRIMARY KEY(ParentId, Name), FOREIGN KEY (ParentId) REFERENCES Users(Id));  
+
+INSERT INTO `Children` (Username, Password, Email, Birthdate, Name) VALUES (‘JimmyD’ , ‘password2’, [‘jdoe@gmail.com’,](mailto:%E2%80%98jdoe@gmail.com%E2%80%99) 2009-10-21, ‘Jim Doe’);
+```
+
 
 # Goal 2: Database Design Quality
 
