@@ -39,10 +39,10 @@ Tristan
 
 1. **Third Normal Form**:
 
-1. **Fourth Normal Form**:
+1. **Fourth Normal Form**: 
 
-1. **Check Constraints and Triggers**:
+1. **Check Constraints and Triggers**: 
 
-1. NULL Values
+1. **NULL Values**: incorporate NULL attributes into one or more of our relations and demonstrate how different query logic operates on these attributes compared to valued attributes.
 
-1. Testing SQL
+1. **Testing SQL**: Construct an input domain model for a simplified version of one of our relations, and come up with a set of unit tests to cover the entire domain.
