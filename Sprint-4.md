@@ -23,9 +23,48 @@ INSERT INTO Children (Username, Password, Email, Birthdate, Name) VALUES (JimmyD
 
 Zak
 
-# Goal 3: Minimal Bases for FD's
+# Goal 3: Minimal Bases for FDs
 
-Tristan
+We will use our `Users` relation for this example but exclude the `Password` attribute for brevity. The set of functional dependencies for this relation, and its subsequent closing set, could be written as follows:
+
+Id $\Rightarrow$ Username Email\
+Username $\Rightarrow$ Id Email\
+Email $\Rightarrow$ Id Username\
+
+{Id} $^{+}$ = {Id Username Email}\
+{Username } $^{+}$ = {Id Username Email}\
+{Email} $^{+}$ = {Id Username Email}\
+{Id Username} $^{+}$ = {Id Username Email}\
+{Id Email} $^{+}$ = {Id Username Email}\
+{Username Email} $^{+}$ = {Id Username Email}\
+{Id Username Email} $^{+}$ = {Id Username Email}
+
+To turn this into a minimal basis, we start by applying the splitting rule so that each FD has a singleton RHS:
+
+Id $\Rightarrow$ Username\
+Id $\Rightarrow$ Email\
+Username $\Rightarrow$ Id\
+Username $\Rightarrow$ Email\
+Email $\Rightarrow$ Id\
+Email $\Rightarrow$ Username
+
+We then try to remove each FD individually and check the closing set after each removal. In this case, we can see that a cyclical set of 3 FDs will be the smallest possible basis for this relation:
+
+Id $\Rightarrow$ Username\
+Username $\Rightarrow$ Email\
+Email $\Rightarrow$ Id
+
+We can then double-check the closing set for this new set of FDs:
+
+{Id} $^{+}$ = {Id Username Email}\
+{Username } $^{+}$ = {Id Username Email}\
+{Email} $^{+}$ = {Id Username Email}\
+{Id Username} $^{+}$ = {Id Username Email}\
+{Id Email} $^{+}$ = {Id Username Email}\
+{Username Email} $^{+}$ = {Id Username Email}\
+{Id Username Email} $^{+}$ = {Id Username Email}
+
+Notably, each of these FDs has a singleton RHS, and removing any FD, or any attribute in a given FD, would result in a different closing set. We therefore have a minimal basis for this relation.
 
 # Recapping Sprint 4 Goals
 
