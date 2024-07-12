@@ -35,8 +35,6 @@ Tristan
 
 # Sprint 5 Goals
 
-Tristan
-
 1. **Third Normal Form**: Check that our ERD conforms to 3NF; perform normalization or justification for not normalizing where applicable.
 
 1. **Fourth Normal Form**: Check that our ERD conforms to 4NF; perform normalization or justification for not normalizing where applicable.
