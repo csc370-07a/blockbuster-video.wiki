@@ -83,3 +83,5 @@ Notably, each of these FDs has a singleton RHS, and removing any FD, or any attr
 1. **NULL Values**: Incorporate NULL values into one or more of our relations and demonstrate how different query logic operates on these attributes when NULL vs. when valued.
 
 1. **Testing SQL**: Construct an input domain model for a simplified version of one of our relations, and devise a set of unit tests to cover the entire domain for a given query.
+
+1. [blank for July 12 lesson]
