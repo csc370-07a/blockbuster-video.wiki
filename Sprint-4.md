@@ -84,4 +84,4 @@ Notably, each of these FDs has a singleton RHS, and removing any FD, or any attr
 
 1. **Testing SQL**: Construct an input domain model for a simplified version of one of our relations, and devise a set of unit tests to cover the entire domain for a given query.
 
-1. [blank for July 12 lesson]
+1. **Simplifying SQL**: simplify a couple example queries by identifying the relational algebra operators present in each and using properties such as associativity and distributivity to make the queries more readable and expressive.
