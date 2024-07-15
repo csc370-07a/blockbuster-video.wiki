@@ -19,15 +19,31 @@ CREATE TABLE Children(ParentId int, Birthdate DATE, Name VARCHAR(60), PRIMARY KE
 INSERT INTO Children (Username, Password, Email, Birthdate, Name) VALUES (JimmyD, password2, jdoe@gmail.com, 2009-10-21, ‘Jim Doe’);
 ```
 
-# Goal 2: Database Design Quality
+# Goal 2: Conceptual Database Design Quality
 
 This was our ERD from Sprint 2:
 ![ERD-Sprint2](https://github.com/user-attachments/assets/d1d4d510-286e-48f4-9591-bcf0f0e184cb)
 
-Using concepts from the 8 qualities of good conceptual design, and schema transformations, we modified the ERD:
+Using some of the 8 qualities of good conceptual design, and schema transformations, we modified the ERD:
 ![erd3](https://github.com/user-attachments/assets/27d66938-5a6d-48bb-91d9-532d1995b2f4)
 
+The goal for this sprint is to construct arguments for/against 2 of the 8 aspects of conceptual database design related to our ERD.
 
+1. Readability 
+
+Our initial conceptual design poorly satisfied the readability quality. There was irrelevant information (for the conceptual level), poor distinction of relations, and over-specification of attributes. While the extra information may be desirable in some situations, at the conceptual design level it is counterproductive. 
+
+We applied a incomparable schema transformation to get our schema into the standard form used for this class. We took this opportunity to address the visual aspects of readability by implementing a symmetric grid, and eliminating line crossings. Then we applied a reducing schema transformation to achieve an even greater level of readability, removing excessive information like Id primary key attributes. 
+
+2. Completeness
+
+By referencing our Moscow grid from Sprint 1 submission, we can make the following arguments about the correctness of our conceptual database design:
+
+Must Have: The ERD includes entities and relationships that support crucial functionalities such as user sign-up (Users table), movie browsing by genre, rating, director, and lead actor (Movies table), and average rating calculations (Ratings table). It also supports operations like rental processing (Rentals table) which are necessary for marking items as rented or purchased.
+
+Should Have: The ERD accommodates secondary but important features like rating a movie (Ratings table), ensuring these are captured in the schema to support additional operational requirements.
+
+Our conceptual design satisfies the completeness quality.
 
 # Goal 3: Minimal Bases for FDs
 
