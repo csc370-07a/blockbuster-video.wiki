@@ -21,7 +21,13 @@ INSERT INTO Children (Username, Password, Email, Birthdate, Name) VALUES (JimmyD
 
 # Goal 2: Database Design Quality
 
-Zak
+This was our ERD from Sprint 2:
+![ERD-Sprint2](https://github.com/user-attachments/assets/d1d4d510-286e-48f4-9591-bcf0f0e184cb)
+
+Using concepts from the 8 qualities of good conceptual design, and schema transformations, we modified the ERD:
+![erd3](https://github.com/user-attachments/assets/27d66938-5a6d-48bb-91d9-532d1995b2f4)
+
+
 
 # Goal 3: Minimal Bases for FDs
 
