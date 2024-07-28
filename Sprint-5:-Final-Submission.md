@@ -12,6 +12,7 @@ improvement on regular queries if necessary through the use of other techniques 
 as indexing and views.
 
 Here is a schema evaluation of our database:
+
 **Schema Evaluation for 3NF**
 
 **Users**
@@ -146,9 +147,209 @@ This query returns the entry we added prior since the Coloured attribute being N
 
 # Testing SQL
 
-Construct an input domain model for a simplified version of one of our relations, and devise a set of unit tests to cover the entire domain for a given query.
+Using our `Users` relation as an example and given the following signture for this entity:
 
-TODO: Brendon
+**Users(Id, Username, Email, Password)**
+
+We can construct our Input Domain Model. First we identify the different valid
+and invalid inputs for the attributes in this relation:
+
+1. Id: Id is n where $n \in \mathbb{Z} \setminus \{0, \text{NULL}\}$. Id
+   belongs to the set of all Integers excluding 0 and NULL. However, there isn't
+   need for domain testing on this attribute as it is restricted by constraints on
+   the entity and auto-increments.
+2. Username: `(^\w(?:\w|[.-](?=\w)){3,31}$)` which is regex matching
+   alphanumeric strings between 4-32 characters in length including `_`, `.` & `-`.
+3. Email: `(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)` which is regex
+   borrowed from <https://emailregex.com/> which claims to the be 99.99% perfect for
+   most email used in the world.
+4. Password: `(^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$)`
+   which is regex from <https://ihateregex.io/expr/password/> that required at least
+   8 characters, one uppercase, one lowercase, one number and one special character.
+
+Given the following mySQL parameterized query:
+
+```sql
+INSERT INTO `Users` (Username, Email, Password) VALUES (%s, %s, %s);
+```
+
+We can build the following test cases:
+
+**Test Case 1: Valid Inputs**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="SecurePass123!"
+- **Expected Result:** Success (User inserted)
+
+**Test Case 2: Invalid Username (Empty)**
+
+- **Input:** Username="", Email="<john.doe@example.com>", Password="SecurePass123!"
+- **Expected Result:** Failure (Invalid Username)
+
+**Test Case 3: Invalid Username (Invalid Characters)**
+
+- **Input:** Username="John\*Doe", Email="<john.doe@example.com>", Password="SecurePass123!"
+- **Expected Result:** Failure (Invalid Username)
+
+**Test Case 4: Invalid Email Format**
+
+- **Input:** Username="JohnDoe", Email="john.doe@com", Password="SecurePass123!"
+- **Expected Result:** Failure (Invalid Email)
+
+**Test Case 5: Invalid Password (Too Short)**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="Short1!"
+- **Expected Result:** Failure (Invalid Password)
+
+**Test Case 6: Invalid Password (No Uppercase)**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="securepass123!"
+- **Expected Result:** Failure (Invalid Password)
+
+**Test Case 7: Invalid Password (No Lowercase)**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="SECUREPASS123!"
+- **Expected Result:** Failure (Invalid Password)
+
+**Test Case 8: Invalid Password (No Digit)**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="SecurePass!"
+- **Expected Result:** Failure (Invalid Password)
+
+**Test Case 9: Invalid Password (No Special Character)**
+
+- **Input:** Username="JohnDoe", Email="<john.doe@example.com>", Password="SecurePass123"
+- **Expected Result:** Failure (Invalid Password)
+
+**Test Case 10: Username Unique Constraint**
+
+- **Setup:** Insert user with Username="JohnDoe", Email="<john.doe@example.com>", Password="SecurePass123!"
+- **Input:** Username="JohnDoe", Email="<jane.doe@example.com>", Password="AnotherPass123!"
+- **Expected Result:** Failure (Username must be unique)
+
+**Test Case 11: Email Unique Constraint**
+
+- **Setup:** Insert user with Username="JohnDoe", Email="<john.doe@example.com>", Password="SecurePass123!"
+- **Input:** Username="JaneDoe", Email="<john.doe@example.com>", Password="AnotherPass123!"
+- **Expected Result:** Failure (Email must be unique)
+
+These test cases can then be asserted through some language specific test
+library such as JUnit for Java, or unittest for Python.
+
+Here is how you might test the correctness of the input validation in Python with unittest:
+
+```Python
+import re
+import mysql.connector
+from mysql.connector import errorcode
+
+def get_connection():
+    config = {
+      'user': 'root',
+      'password': 'password',
+      'host': '127.0.0.1',
+      'database': 'testdb',
+      'raise_on_warnings': True
+    }
+    try:
+        conn = mysql.connector.connect(**config)
+        return conn
+    except mysql.connector.Error as err:
+        if err.errno == errorcode.ER_ACCESS_DENIED_ERROR:
+            print("Something is wrong with your user name or password")
+        elif err.errno == errorcode.ER_BAD_DB_ERROR:
+            print("Database does not exist")
+        else:
+            print(err)
+        return None
+
+def is_valid_username(username):
+    return re.match(r"^\w(?:\w|[.-](?=\w)){3,31}$", username) is not None
+
+def is_valid_email(email):
+    return re.match(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$", email) is not None
+
+def is_valid_password(password):
+    return re.match(r"^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$", password) is not None
+
+def insert_user(conn, username, email, password):
+    if not is_valid_username(username):
+        print("Invalid username")
+        return False
+    if not is_valid_email(email):
+        print("Invalid email")
+        return False
+    if not is_valid_password(password):
+        print("Invalid password")
+        return False
+    try:
+        cursor = conn.cursor()
+        query = 'INSERT INTO Users (Username, Email, Password) VALUES (%s, %s, %s);'
+        cursor.execute(query, (username, email, password))
+        conn.commit()
+        return True
+    except mysql.connector.Error as err:
+        print(err)
+        return False
+```
+
+Finally, define the unit tests like so (leveraging parameterization for concise testing):
+
+```Python
+import unittest
+import mysql.connector
+
+class TestUserInsertion(unittest.TestCase):
+    def setUp(self):
+        self.conn = get_connection()
+        self.conn.cursor().execute('CREATE TABLE IF NOT EXISTS Users (Id INT AUTO_INCREMENT PRIMARY KEY, Username VARCHAR(25) UNIQUE NOT NULL, Email VARCHAR(100) UNIQUE NOT NULL, Password VARCHAR(100) NOT NULL);')
+        self.conn.cursor().execute('TRUNCATE TABLE Users;')  # Clear the table before each test
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_valid_inputs(self):
+        result = insert_user(self.conn, 'JohnDoe', 'john.doe@example.com', 'SecurePass123!')
+        self.assertTrue(result)
+
+    def test_invalid_username_empty(self):
+        result = insert_user(self.conn, '', 'john.doe@example.com', 'SecurePass123!')
+        self.assertFalse(result)
+
+    def test_invalid_username_invalid_characters(self):
+        result = insert_user(self.conn, 'John*Doe', 'john.doe@example.com', 'SecurePass123!')
+        self.assertFalse(result)
+
+    def test_invalid_email_format(self):
+        result = insert_user(self.conn, 'JohnDoe', 'john.doe@com', 'SecurePass123!')
+        self.assertFalse(result)
+
+    def test_invalid_password(self):
+        invalid_passwords = [
+            '',  # Empty password
+            'Short1!',  # Too short
+            'securepass123!',  # No uppercase
+            'SECUREPASS123!',  # No lowercase
+            'SecurePass!',  # No digit
+            'SecurePass123'  # No special character
+        ]
+        for pwd in invalid_passwords:
+            with self.subTest(password=pwd):
+                result = insert_user(self.conn, 'JohnDoe', 'john.doe@example.com', pwd)
+                self.assertFalse(result)
+
+    def test_username_unique_constraint(self):
+        insert_user(self.conn, 'JohnDoe', 'john.doe@example.com', 'SecurePass123!')
+        result = insert_user(self.conn, 'JohnDoe', 'jane.doe@example.com', 'AnotherPass123!')
+        self.assertFalse(result)
+
+    def test_email_unique_constraint(self):
+        insert_user(self.conn, 'JohnDoe', 'john.doe@example.com', 'SecurePass123!')
+        result = insert_user(self.conn, 'JaneDoe', 'john.doe@example.com', 'AnotherPass123!')
+        self.assertFalse(result)
+
+if __name__ == '__main__':
+    unittest.main()
+```
 
 ---
 
