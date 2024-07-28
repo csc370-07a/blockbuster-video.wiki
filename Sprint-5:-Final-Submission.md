@@ -18,7 +18,9 @@ Implement at least one check and at least one trigger into our current system.
 
 TODO: Zak
 
-### NULL Values: Incorporate NULL values into one or more of our relations and demonstrate how different query logic operates on these attributes when NULL vs. when valued.
+### NULL Values:
+
+Incorporate NULL values into one or more of our relations and demonstrate how different query logic operates on these attributes when NULL vs. when valued.
 
 TODO: Gerry
 
