@@ -4,17 +4,13 @@ Based on our goals set in Sprint 4, we will be focusing on the following areas f
 
 ### Third Normal Form
 
-Check that our ERD conforms to 3NF; perform normalization or justification for not normalizing where applicable.
-
-TODO: Brendon
-
 For the purpose of our project, our schema is in BCNF and therefore is also in
 3NF. We have no transitive dependencies, and have ensured that the left-hand
 side of every functional dependency is a superkey.
 
 We think that this level of normalization is an appropriate balance of
 simplicity and performance and we can achieve additional performance
-improvement on regular queries if necessary through the use of other tools such
+improvement on regular queries if necessary through the use of other techniques such
 as indexing and views.
 
 Here is a schema evaluation of our database:
