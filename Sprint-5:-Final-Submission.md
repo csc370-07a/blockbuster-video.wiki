@@ -23,7 +23,7 @@ Given this situation, we can see that there are 2 MVDs:
 Title Year ->> Genre \
 Title Year ->> Director
 
-To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Title, Year, Genre)`, and `Directors(Title, Year, Director)`. These changes would ensure tat our design would still adhere to 4NF.
+To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Title, Year, Genre)`, and `Directors(Title, Year, Director)`. These changes would ensure that our design would still adhere to 4NF.
 
 ### Check Constraints and Triggers:
 
