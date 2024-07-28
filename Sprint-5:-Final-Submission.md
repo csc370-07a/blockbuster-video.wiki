@@ -1,5 +1,7 @@
 # Sprint 5
 
+Based on our goals set in Sprint 4, we will be focusing on the following areas for Sprint 5:
+
 ### Third Normal Form
 
 Check that our ERD conforms to 3NF; perform normalization or justification for not normalizing where applicable.
@@ -18,65 +20,77 @@ as indexing and views.
 Here is a schema evaluation of our database:
 **Schema Evaluation for 3NF**
 
-### Users
+**Users**
 
 **Attributes:** Id (PK), Username (unique), Email (unique), Password
+
 **Functional Dependencies:**
 
 - Id → Username, Email, Password
 - Username → Id, Email, Password
 - Email → Id, Username, Password
-  **Candidate Keys:** Id, Username, Email
-  **1NF:** Yes
-  **2NF:** Yes
-  **3NF:** Yes
 
-### Movies
+**Candidate Keys:** Id, Username, Email
+**1NF:** Yes
+**2NF:** Yes
+**3NF:** Yes
+
+**Movies**
 
 **Attributes:** Id (PK), Title (not null), Year (with check constraint)
+
 **Functional Dependencies:**
 
 - Id → Title, Year
 - Title → Id, Year
-  **Candidate Keys:** Id, Title
-  **1NF:** Yes
-  **2NF:** Yes
-  **3NF:** Yes
 
-### Clerks
+**Candidate Keys:** Id, Title
+**1NF:** Yes
+**2NF:** Yes
+**3NF:** Yes
+
+**Clerks**
 
 **Attributes:** Id (PK), Username (unique), Password
+
 **Functional Dependencies:**
 
 - Id → Username, Password
 - Username → Id, Password
-  **Candidate Keys:** Id, Username
-  **1NF:** Yes
-  **2NF:** Yes
-  **3NF:** Yes
 
-### Ratings
+**Candidate Keys:** Id, Username
+**1NF:** Yes
+**2NF:** Yes
+**3NF:** Yes
+
+**Ratings**
 
 **Attributes:** Id (PK), UserId (FK to Users), MovieId (FK to Movies), RatingValue (with check constraint)
+
 **Functional Dependencies:**
 
 - Id → UserId, MovieId, RatingValue
 - UserId, MovieId → RatingValue
-  **Candidate Keys:** Id, (UserId, MovieId)
-  **1NF:** Yes
-  **2NF:** Yes
-  **3NF:** Yes
 
-### Rentals
+**Candidate Keys:** Id, (UserId, MovieId)
+**1NF:** Yes
+**2NF:** Yes
+**3NF:** Yes
+
+**Rentals**
 
 **Attributes:** Id (PK), UserId (FK to Users), MovieId (FK to Movies), ClerkId (FK to Clerks), RentalDate (default now), DueDate (default +14 days)
+
 **Functional Dependencies:**
 
 - Id → UserId, MovieId, ClerkId, RentalDate, DueDate
-  **Candidate Keys:** Id
-  **1NF:** Yes
-  **2NF:** Yes
-  **3NF:** Yes
+
+**Candidate Keys:** Id
+**1NF:** Yes
+**2NF:** Yes
+**3NF:** Yes
+
+---
 
 ### Fourth Normal Form
 
@@ -96,11 +110,15 @@ Title Year ->> Director
 
 To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Title, Year, Genre)`, and `Directors(Title, Year, Director)`. These changes would ensure that our design would still adhere to 4NF.
 
+---
+
 ### Check Constraints and Triggers
 
 Implement at least one check and at least one trigger into our current system.
 
 TODO: Zak
+
+---
 
 ### NULL Values
 
@@ -130,11 +148,15 @@ WHERE (KidFriendly = true OR Coloured = true);
 
 This query returns the entry we added prior since the Coloured attribute being NULL does not matter if the KidFriendly attribute being true is enough to determine the outcome of the truth value. This demonstrates how NULL values operate as an unknown, where we cannot treat them as any particular value but must assume it could take on any form.
 
+---
+
 ### Testing SQL
 
 Construct an input domain model for a simplified version of one of our relations, and devise a set of unit tests to cover the entire domain for a given query.
 
 TODO: Brendon
+
+---
 
 ### Simplifying SQL
 
