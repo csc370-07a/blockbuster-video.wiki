@@ -47,13 +47,13 @@ WHERE (KidFriendly = true AND Coloured = true);
 
 SELECT * FROM Movies 
 WHERE (KidFriendly = true AND Coloured = false);
-```sql
+```
 
 As Expected, these queries do not match any entries in the table since the Coloured value is Null for all entries. However, the same query that uses the OR operator instead means that if one of the boolean values is true, it does not matter that the value of the other attribute is unknown.
 ```sql
 SELECT * FROM Movies 
 WHERE (KidFriendly = true OR Coloured = true);
-```sql
+```
 
 This query returns the entry we added prior since the Coloured attribute being NULL does not matter if the KidFriendly attribute being true is enough to determine the outcome of the truth value. This demonstrates how NULL values operate as an unknown, where we cannot treat them as any particular value but must assume it could take on any form.
 
