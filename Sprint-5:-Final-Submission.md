@@ -23,7 +23,7 @@ We will focus on the `Movies` table here for brevity. Looking at our current ERD
 
 Given this situation, we can see there are 2 MVDs:
 
-Title Year ->> Genre
+Title Year ->> Genre \
 Title Year ->> Director
 
 To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Title, Year, Genre)`, and `Directors(Title, Year, Director)`. These changes would ensure our design still adheres to 4NF.
