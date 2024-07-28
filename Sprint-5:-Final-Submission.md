@@ -67,4 +67,26 @@ TODO: Brendon
 
 ### Simplifying SQL:
 
+In order to simplify a query, there are several properties that can be used to improve expressiveness and readability. For example, the property of associativity can be used to simplify a query where two identical operators are being used together. These can be condensed so that the operator only needs to be used once. A query that could be simplified using the associative property would be one in which the selection operator is used twice where it could be modified to only be used once.
+
+```sql
+SELECT *
+FROM 
+(
+	SELECT * 
+FROM Movies
+WHERE Title = “Superman”
+)
+WHERE Genre = “Action”;
+```
+
+This query uses an unnecessary sub query, where it will select all entries in the Movie Table that have the specified genre and title. However, separating these selections is not necessary. This forces the sub query to be run on the Movies table to search for entries based on the title, then the resulting table to be searched for entries based on the genre. This adds confusion and can be simplified by combining the selection operators.
+
+```sql
+SELECT * 
+FROM Movies
+WHERE Title = “Superman” AND Genre = “Action”;
+```
+
+This query is not only shorter but also is much more readable and expressive. The property of associativity is what allows us to make this improvement.
 
