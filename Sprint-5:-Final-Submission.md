@@ -1,8 +1,6 @@
-# Sprint 5
-
 Based on our goals set in Sprint 4, we will be focusing on the following areas for Sprint 5:
 
-### Third Normal Form
+# Third Normal Form
 
 For the purpose of our project, our schema is in BCNF and therefore is also in
 3NF. We have no transitive dependencies, and have ensured that the left-hand
@@ -88,7 +86,7 @@ Here is a schema evaluation of our database:
 
 ---
 
-### Fourth Normal Form
+# Fourth Normal Form
 
 We will focus on the `Movies` table here for brevity. Looking at our current ERD from Sprint 4, we can see that there are no multi-valued dependencies, and since we converted to BCNF in a Sprint 2, it is therefore already in 4NF. However, if we ignore the fact that `Movies.Id` is a primary key and therefore prevents duplicate rows, our current ERD would have a multi-valued dependency in the `Movies` table. We can imagine a situation where a movie would be assigned multiple genres and multiple (co) directors. For instance, the movie "The Matrix" may want to be assigned genres of "Sci-Fi" and "Action", and was directed by both Lana and Lilly Wachowski. This could result in many tuples with duplicate data, as seen below:
 
@@ -108,7 +106,7 @@ To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Tit
 
 ---
 
-### Check Constraints and Triggers
+# Check Constraints and Triggers
 
 Implement at least one check and at least one trigger into our current system.
 
@@ -116,7 +114,7 @@ TODO: Zak
 
 ---
 
-### NULL Values
+# NULL Values
 
 Incorporating the use of null values into our database can change the way that queries interact with the data. Since null values are the lack of information, we can see how they impact results when queried over. For example, consider the boolean values `kidFriendly` and `coloured` being added to the Movies Table:
 
@@ -146,7 +144,7 @@ This query returns the entry we added prior since the Coloured attribute being N
 
 ---
 
-### Testing SQL
+# Testing SQL
 
 Construct an input domain model for a simplified version of one of our relations, and devise a set of unit tests to cover the entire domain for a given query.
 
@@ -154,7 +152,7 @@ TODO: Brendon
 
 ---
 
-### Simplifying SQL
+# Simplifying SQL
 
 In order to simplify a query, there are several properties that can be used to improve expressiveness and readability. For example, the property of associativity can be used to simplify a query where two identical operators are being used together. These can be condensed so that the operator only needs to be used once. A query that could be simplified using the associative property would be one in which the selection operator is used twice where it could be modified to only be used once.
 
