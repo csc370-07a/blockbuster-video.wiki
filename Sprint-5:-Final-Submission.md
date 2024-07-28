@@ -116,7 +116,7 @@ TODO: Zak
 
 # NULL Values
 
-Incorporating the use of null values into our database can change the way that queries interact with the data. Since null values are the lack of information, we can see how they impact results when queried over. For example, consider the boolean values `kidFriendly` and `coloured` being added to the Movies Table:
+Incorporating the use of null values into our database can change the way that queries interact with the data. Since null values are the lack of information, we can see how they impact results when queried over. For example, consider the boolean values `KidFriendly` and `Coloured` being added to the Movies Table:
 
 ```sql
 ALTER TABLE Movies
