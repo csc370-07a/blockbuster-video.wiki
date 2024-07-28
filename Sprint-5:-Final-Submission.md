@@ -17,9 +17,9 @@ We will focus on the `Movies` table here for brevity. Looking at our current ERD
 | Title      | Genre     | Director        | Year |
 |------------|-----------|-----------------|------|
 | The Matrix | Action    | Lana Wachowski  | 1999 |
-| The Matrix | Adventure | Lana Wachowski  | 1999 |
+| The Matrix | Sci-Fi    | Lana Wachowski  | 1999 |
 | The Matrix | Action    | Lilly Wachowski | 1999 |
-| The Matrix | Adventure | Lilly Wachowski | 1999 |
+| The Matrix | Sci-Fi    | Lilly Wachowski | 1999 |
 
 Given this situation, we can see there are 2 MVDs:
 
