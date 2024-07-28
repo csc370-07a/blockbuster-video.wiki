@@ -12,7 +12,7 @@ Check that our ERD conforms to 4NF; perform normalization or justification for n
 
 TODO: Tristan
 
-We will focus on the `Movies` table here for brevity. Looking at our current ERD from Sprint 4, we can see that there are no multi-valued dependencies, and since we converted to BCNF in a Sprint 2, it is therefore already in 4NF. However, if we ignore the fact that `Movies.Id` is a primary key and therefore prevents duplicate rows, our current ERD would have a multi-valued dependency in the `Movies` table. We can imagine a situation where a movie would be assigned multiple genres and multiple (co) directors. For instance, the movie "The Matrix" may want to be assigned genres of "Sci-Fi" and "Action", and was directed by both Lana and Lilly Wachowski. This would introduce a multi-valued dependency and could result in many tuples with duplicate data, as seen below: 
+We will focus on the `Movies` table here for brevity. Looking at our current ERD from Sprint 4, we can see that there are no multi-valued dependencies, and since we converted to BCNF in a Sprint 2, it is therefore already in 4NF. However, if we ignore the fact that `Movies.Id` is a primary key and therefore prevents duplicate rows, our current ERD would have a multi-valued dependency in the `Movies` table. We can imagine a situation where a movie would be assigned multiple genres and multiple (co) directors. For instance, the movie "The Matrix" may want to be assigned genres of "Sci-Fi" and "Action", and was directed by both Lana and Lilly Wachowski. This could result in many tuples with duplicate data, as seen below: 
 
 | Title      | Genre     | Director        | Year |
 |------------|-----------|-----------------|------|
