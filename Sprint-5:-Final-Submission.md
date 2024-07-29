@@ -107,10 +107,32 @@ To trivialize these MVDs, we would need to split this into 2 tables: `Genres(Tit
 
 # Goal 3: Check Constraints and Triggers
 
-Implement at least one check and at least one trigger into our current system.
+We will begin by implementing a check constraint in the Movies table. We want to ensure that no row in the Movies table has a Year value less than 1888 (first motion picture film). We can express this constraint using relational algebra: 
 
-TODO: Zak
+$\sigma_{year<1888}$(Movie) = $\emptyset$ 
 
+We will add this check constraint to the Movies table with the following query: 
+```sql
+ALTER TABLE Movies ADD CONSTRAINT chk_year CHECK (Year > 1888);
+```
+
+We can remove the constraint like so:
+```sql
+ALTER TABLE Movies DROP CONSTRAINT chk_year;
+```
+
+Next we will implement a trigger to update the average rating for a movie when a new review is added. Note that the AverageRating attribute does not currently exist in the schema, rather this trigger outlines the conceptual approach that could be implemented.
+
+```sql
+CREATE TRIGGER update_movie_rating
+AFTER INSERT ON Ratings
+FOR EACH ROW
+BEGIN
+    DECLARE avg_rating FLOAT;
+    SELECT AVG(RatingValue) INTO avg_rating FROM Ratings WHERE MovieID = NEW.MovieID;
+    UPDATE Movies SET AverageRating = avg_rating WHERE MovieID = NEW.MovieID;
+END;
+```
 ---
 
 # Goal 4: NULL Values
