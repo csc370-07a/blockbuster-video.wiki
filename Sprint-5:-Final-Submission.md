@@ -351,7 +351,7 @@ if __name__ == '__main__':
 
 ---
 
-# Goal 5: Simplifying SQL
+# Goal 6: Simplifying SQL
 
 In order to simplify a query, there are several properties that can be used to improve expressiveness and readability. For example, the property of associativity can be used to simplify a query where two identical operators are being used together. These can be condensed so that the operator only needs to be used once. A query that could be simplified using the associative property would be one in which the selection operator is used twice where it could be modified to only be used once.
 
@@ -375,3 +375,5 @@ WHERE Title = “Superman” AND Genre = “Action”;
 ```
 
 This query is not only shorter but also is much more readable and expressive. The property of associativity is what allows us to make this improvement.
+
+# Sprint '7' Planning
