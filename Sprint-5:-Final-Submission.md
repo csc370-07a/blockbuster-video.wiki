@@ -121,6 +121,11 @@ We can remove the constraint like so:
 ALTER TABLE Movies DROP CONSTRAINT chk_year;
 ```
 
+SQL Output:
+
+<img width="802" alt="Screenshot 2024-07-28 at 7 09 07 PM" src="https://github.com/user-attachments/assets/587d11ab-f61c-447b-9b06-a4fe756f29af">
+
+
 Next we will implement a trigger to update the average rating for a movie when a new review is added. Note that the AverageRating attribute does not currently exist in the schema, rather this trigger outlines the conceptual approach that could be implemented.
 
 ```sql
@@ -141,11 +146,13 @@ Incorporating the use of null values into our database can change the way that q
 
 ```sql
 ALTER TABLE Movies
-ADD KidFriendly bool,
-Coloured bool;
+ADD KidFriendly bool;
+
+ALTER TABLE Movies
+ADD Coloured bool;
 
 INSERT INTO Movies (Title, KidFriendly, Coloured)
-VALUES (“Star Wars”, true, NULL);
+VALUES ('Star Wars', true, NULL);
 
 SELECT * FROM Movies
 WHERE (KidFriendly = true AND Coloured = true);
@@ -154,12 +161,22 @@ SELECT * FROM Movies
 WHERE (KidFriendly = true AND Coloured = false);
 ```
 
+SQL Output:
+
+<img width="667" alt="Screenshot 2024-07-28 at 7 19 09 PM" src="https://github.com/user-attachments/assets/5a1e2793-d178-4641-a937-2a7e98194de7">
+
+
 As Expected, these queries do not match any entries in the table since the Coloured value is Null for all entries. However, the same query that uses the OR operator instead means that if one of the boolean values is true, it does not matter that the value of the other attribute is unknown.
 
 ```sql
 SELECT * FROM Movies
 WHERE (KidFriendly = true OR Coloured = true);
 ```
+
+SQL Output:
+
+<img width="640" alt="Screenshot 2024-07-28 at 7 19 59 PM" src="https://github.com/user-attachments/assets/aeecb167-d0f3-4123-8167-316e4291f836">
+
 
 This query returns the entry we added prior since the Coloured attribute being NULL does not matter if the KidFriendly attribute being true is enough to determine the outcome of the truth value. This demonstrates how NULL values operate as an unknown, where we cannot treat them as any particular value but must assume it could take on any form.
 
@@ -383,9 +400,9 @@ FROM
 (
  SELECT *
 FROM Movies
-WHERE Title = “Superman”
+WHERE Title = 'Superman'
 )
-WHERE Genre = “Action”;
+WHERE Genre = 'Action';
 ```
 
 This query uses an unnecessary sub query, where it will select all entries in the Movie Table that have the specified genre and title. However, separating these selections is not necessary. This forces the sub query to be run on the Movies table to search for entries based on the title, then the resulting table to be searched for entries based on the genre. This adds confusion and can be simplified by combining the selection operators.
@@ -393,7 +410,7 @@ This query uses an unnecessary sub query, where it will select all entries in th
 ```sql
 SELECT *
 FROM Movies
-WHERE Title = “Superman” AND Genre = “Action”;
+WHERE Title = 'Superman' AND Genre = 'Action';
 ```
 
 This query is not only shorter but also is much more readable and expressive. The property of associativity is what allows us to make this improvement.
