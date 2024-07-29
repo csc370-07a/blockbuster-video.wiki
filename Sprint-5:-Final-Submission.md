@@ -398,10 +398,10 @@ In order to simplify a query, there are several properties that can be used to i
 SELECT *
 FROM
 (
- SELECT *
-FROM Movies
-WHERE Title = 'Superman'
-)
+    SELECT *
+    FROM Movies
+    WHERE Title = 'Superman'
+) AS SubQuery
 WHERE Genre = 'Action';
 ```
 
