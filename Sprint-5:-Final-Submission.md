@@ -415,4 +415,9 @@ WHERE Title = 'Superman' AND Genre = 'Action';
 
 This query is not only shorter but also is much more readable and expressive. The property of associativity is what allows us to make this improvement.
 
+SQL Output:
+
+<img width="489" alt="Screenshot 2024-07-28 at 7 25 42 PM" src="https://github.com/user-attachments/assets/10fc88f3-bbb5-443c-aacb-f72be3429a0a">
+
+
 # Sprint '7' Planning
