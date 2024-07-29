@@ -421,3 +421,7 @@ SQL Output:
 
 
 # Sprint '7' Planning
+
+- Identify and implement a database cache to improve the overall application performance
+- Interface with the RDBMS on a higher level by leveraging a Object Relational Mapper (like SQLAlchemy for python) to regulate the interaction between the application and the DB
+- Conduct preliminary user testing to identify missing features or to refine implementation
